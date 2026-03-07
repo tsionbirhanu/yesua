@@ -1,9 +1,10 @@
 import Signup from "@/components/SignUp";
 import Login from "@/components/Login"; 
+import PostingPage from "@/components/PostingPage";
 export default function Home() {
   return (
     <main>
-      <Signup />
+      <PostingPage />
     </main>
   );
 }
