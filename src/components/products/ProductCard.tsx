@@ -45,7 +45,7 @@ export default function ProductCard({ product }: { product: HomeProduct }) {
           />
           {product.is_featured && (
             <span className="absolute top-2 left-2 bg-amber-400 text-[#5f230c] text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
-              ⭐ Featured
+             Featured
             </span>
           )}
           {product.quantity === 0 && (

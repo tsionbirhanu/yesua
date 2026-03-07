@@ -1,118 +1,159 @@
 import Link from "next/link";
-import { Store, Facebook, Instagram, Twitter } from "lucide-react";
+import Image from "next/image";
 
-const QUICK_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Products", href: "/marketplace" },
-  { label: "About Us", href: "/" },
-  { label: "Contact", href: "/" },
-];
-
-const SELLER_LINKS = [
-  { label: "Register as Seller", href: "/signup" },
-  { label: "Register as Agent", href: "/signup" },
-  { label: "Seller Dashboard", href: "/seller" },
-  { label: "Agent Dashboard", href: "/agent" },
-];
-
-const SUPPORT_LINKS = [
-  { label: "Help Center", href: "/" },
-  { label: "Terms of Service", href: "/" },
-  { label: "Privacy Policy", href: "/" },
-  { label: "Report an Issue", href: "/" },
-];
-
-export default function HomeFooter() {
+const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-gray-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
-        {/* 4-col grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
-          {/* Col 1 — Brand */}
-          <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="h-9 w-9 bg-[#5f230c] rounded-xl flex items-center justify-center">
-                <Store size={18} className="text-amber-400" />
-              </div>
-              <span className="text-xl font-extrabold text-white">YESUA</span>
-            </Link>
-            <p className="text-sm leading-relaxed text-gray-400 max-w-xs">
-              Ethiopia&apos;s trusted marketplace connecting buyers, sellers,
-              and agents across the country.
+    <footer className="bg-[#4e1f08] py-12 px-4">
+      <div className="max-w-5xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+          {/* Brand */}
+          <div className="col-span-2 md:col-span-1">
+            <div className="flex items-center gap-2 mb-3">
+              <Image
+                src="/images/logo.svg"
+                alt="Yesua Logo"
+                width={36}
+                height={36}
+                className="object-contain"
+              />
+              <span className="text-white font-bold text-sm">
+                YesuaHandleEmpower
+              </span>
+            </div>
+            <p className="text-white/50 text-xs leading-relaxed">
+              A digital marketplace empowering women artisans to sell their
+              handmade crafts — crochet, jewelry, traditional dress, and more —
+              to customers everywhere.
+            </p>
+          </div>
+
+          {/* Marketplace */}
+          <div>
+            <h4 className="text-white text-xs font-semibold uppercase tracking-widest mb-4">
+              Marketplace
+            </h4>
+            <ul className="space-y-2">
+              {[
+                { label: "Shop All", href: "/products" },
+                { label: "Crochet", href: "/products?category=Crochet" },
+                { label: "Gabi", href: "/products?category=Gabi" },
+                { label: "Handmade Jewelry", href: "/products?category=Handmade+Jewelry" },
+                { label: "Traditional Dress", href: "/products?category=Traditional+Dress+-+Women" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="text-white/50 text-xs hover:text-white transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Support */}
+          <div>
+            <h4 className="text-white text-xs font-semibold uppercase tracking-widest mb-4">
+              Support
+            </h4>
+            <ul className="space-y-2">
+              {[
+                { label: "Help Center", href: "/contact" },
+                { label: "How It Works", href: "/about" },
+                { label: "Become a Seller", href: "/register/seller" },
+                { label: "Become an Agent", href: "/register/agent" },
+                { label: "Contact Us", href: "/contact" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="text-white/50 text-xs hover:text-white transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Connect */}
+          <div>
+            <h4 className="text-white text-xs font-semibold uppercase tracking-widest mb-4">
+              Connect
+            </h4>
+            <p className="text-white/40 text-xs mb-3 leading-relaxed">
+              Follow us to discover handmade treasures from Ethiopian women artisans.
             </p>
             <div className="flex gap-3">
-              {[Facebook, Instagram, Twitter].map((Icon, i) => (
+              {[
+                { label: "fb", href: "https://facebook.com" },
+                { label: "tg", href: "https://t.me" },
+                { label: "ig", href: "https://instagram.com" },
+              ].map((s) => (
                 <a
-                  key={i}
-                  href="#"
-                  className="h-9 w-9 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:bg-[#5f230c] hover:text-white transition-colors">
-                  <Icon size={16} />
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/25 transition-colors"
+                >
+                  <span className="text-white/70 text-[10px] uppercase font-bold">
+                    {s.label}
+                  </span>
                 </a>
               ))}
             </div>
-          </div>
 
-          {/* Col 2 — Quick Links */}
-          <div>
-            <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wide">
-              Quick Links
-            </h4>
-            <ul className="space-y-2.5">
-              {QUICK_LINKS.map((l) => (
-                <li key={l.label}>
-                  <Link
-                    href={l.href}
-                    className="text-sm text-gray-400 hover:text-amber-400 transition-colors">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 3 — Sellers & Agents */}
-          <div>
-            <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wide">
-              For Sellers &amp; Agents
-            </h4>
-            <ul className="space-y-2.5">
-              {SELLER_LINKS.map((l) => (
-                <li key={l.label}>
-                  <Link
-                    href={l.href}
-                    className="text-sm text-gray-400 hover:text-amber-400 transition-colors">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 4 — Support */}
-          <div>
-            <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wide">
-              Support
-            </h4>
-            <ul className="space-y-2.5">
-              {SUPPORT_LINKS.map((l) => (
-                <li key={l.label}>
-                  <Link
-                    href={l.href}
-                    className="text-sm text-gray-400 hover:text-amber-400 transition-colors">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-6">
+              <h4 className="text-white text-xs font-semibold uppercase tracking-widest mb-3">
+                Start Selling
+              </h4>
+              <Link
+                href="/register/seller"
+                className="inline-block bg-white/10 hover:bg-white/20 text-white text-xs px-4 py-2 rounded-full transition-colors border border-white/20"
+              >
+                Open Your Shop →
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* Divider + bottom bar */}
-        <div className="border-t border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
-          <p>© 2026 YESUA. All rights reserved.</p>
-          <p>Made with ❤️ in Ethiopia</p>
+        {/* Bottom bar */}
+        <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <Image
+              src="/images/logo.svg"
+              alt="Yesua"
+              width={20}
+              height={20}
+              className="object-contain opacity-50"
+            />
+            <p className="text-white/30 text-xs">
+              © {new Date().getFullYear()} YesuaHandleEmpower. All rights reserved.
+            </p>
+          </div>
+          <div className="flex gap-5">
+            <Link
+              href="#"
+              className="text-white/30 text-xs hover:text-white/60 transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="#"
+              className="text-white/30 text-xs hover:text-white/60 transition-colors"
+            >
+              Terms of Service
+            </Link>
+            <span className="text-white/20 text-xs">
+              Made with ❤️ in Ethiopia
+            </span>
+          </div>
         </div>
       </div>
     </footer>
   );
-}
+};
+
+export default Footer;

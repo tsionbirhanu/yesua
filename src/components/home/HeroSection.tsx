@@ -74,7 +74,7 @@ export default function HeroSection() {
           <div className="flex justify-center">
             <Link
               href="/marketplace"
-              className="inline-flex items-center justify-center bg-[#7d201d] text-white font-semibold px-10 py-4 rounded-full hover:bg-[#661a18] transition-all shadow-lg hover:scale-105 active:scale-95 text-lg">
+              className="inline-flex items-center justify-center bg-[#7d201d] text-white font-semibold px-8 py-2 rounded-full hover:bg-[#661a18] transition-all shadow-lg hover:scale-105 active:scale-95 text-lg">
               Start Now
             </Link>
           </div>

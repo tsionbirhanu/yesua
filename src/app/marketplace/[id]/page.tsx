@@ -29,6 +29,7 @@ import { Separator } from "@/components/ui/separator";
 import Footer from "@/components/Footer";
 import type { HomeProduct } from "@/types";
 import { resolveProductImage } from "@/lib/utils/images";
+import { getClientToken } from "@/lib/utils/client-auth";
 
 const FALLBACK_IMG = "https://placehold.co/400x400/f5f0eb/94a3b8?text=No+Image";
 
@@ -162,6 +163,11 @@ export default function ProductDetailPage() {
       router.push(`/login?next=/marketplace/${id}`);
       return;
     }
+    const token = getClientToken();
+    if (!token) {
+      router.push(`/login?next=/marketplace/${id}`);
+      return;
+    }
     if (loggedInUser.role !== "buyer") {
       setOrderError(
         "Only buyers can place orders. Please log in with a buyer account.",
@@ -183,7 +189,13 @@ export default function ProductDetailPage() {
     setOrderPlacing(true);
     setOrderError(null);
     try {
-      const token = localStorage.getItem("access_token");
+      const token = getClientToken();
+      if (!token) {
+        setOrderError("Your session expired. Please log in again.");
+        router.push(`/login?next=/marketplace/${id}`);
+        return;
+      }
+
       const res = await fetch("/api/orders", {
         method: "POST",
         headers: {
@@ -201,9 +213,12 @@ export default function ProductDetailPage() {
       if (res.ok) {
         setOrderSuccess(data.data?.order?.id ?? "placed");
       } else {
-        setOrderError(
-          data.message ?? "Failed to place order. Please try again.",
-        );
+        if (res.status === 401) {
+          setOrderError("Your session expired. Please log in again.");
+          router.push(`/login?next=/marketplace/${id}`);
+        } else {
+          setOrderError(data.error ?? data.message ?? "Failed to place order. Please try again.");
+        }
       }
     } catch {
       setOrderError("Network error. Please check your connection.");

@@ -30,7 +30,6 @@ export default function FeaturedProducts() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <Star size={22} className="fill-amber-400 text-amber-400" />
               <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900">
                 Featured Products
               </h2>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 
 const Login = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -30,14 +31,17 @@ const Login = () => {
         setError(data.error || "Login failed");
         return;
       }
-      localStorage.setItem("yesua_user", JSON.stringify({
-        id: data.data.user.id,
-        email: data.data.user.email,
-        full_name: data.data.user.full_name,
-        role: data.data.user.role,
-        access_token: data.data.access_token,
-        refresh_token: data.data.refresh_token,
-      }));
+      localStorage.setItem(
+        "yesua_user",
+        JSON.stringify({
+          id: data.data.user.id,
+          email: data.data.user.email,
+          full_name: data.data.user.full_name,
+          role: data.data.user.role,
+          access_token: data.data.access_token,
+          refresh_token: data.data.refresh_token,
+        }),
+      );
       localStorage.setItem("access_token", data.data.access_token);
       const role: string = data.data.user.role;
       const redirectMap: Record<string, string> = {
@@ -46,7 +50,10 @@ const Login = () => {
         agent: "/dashboard/agent",
         admin: "/dashboard/admin",
       };
-      router.push(redirectMap[role] ?? "/");
+      const nextParam = searchParams.get("next");
+      const safeNext =
+        nextParam && nextParam.startsWith("/") ? nextParam : null;
+      router.push(safeNext ?? redirectMap[role] ?? "/");
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
