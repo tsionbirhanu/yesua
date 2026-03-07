@@ -7,7 +7,7 @@ const PostProduct = () => {
   // Merged Initial State
   const [formData, setFormData] = useState({
     title: "Vintage Inspired Crochet Shawl",
-    category: "Crochet & Knitting",
+    category: "Crochet",
     description:
       "This beautiful shawl is handmade using 100% locally sourced cotton yarn. The pattern features intricate floral motifs inspired by traditional Ethiopian craftsmanship.",
     price: "0.00",
@@ -142,9 +142,14 @@ const PostProduct = () => {
                   value={formData.category}
                   onChange={handleChange}
                   className="w-full p-3 border border-[#E5E7EB] rounded-lg appearance-none bg-white focus:outline-none">
-                  <option value="Crochet & Knitting">Crochet & Knitting</option>
-                  <option value="Leather Goods">Leather Goods</option>
-                  <option value="Traditional Wear">Traditional Wear</option>
+                  <option value="Crochet">Crochet</option>
+                  <option value="Gabi">Gabi</option>
+                  <option value="Handmade Jewelry">Handmade Jewelry</option>
+                  <option value="Traditional Dress - Women">Traditional Dress - Women</option>
+                  <option value="Traditional Dress - Men">Traditional Dress - Men</option>
+                  <option value="Handmade Bags">Handmade Bags</option>
+                  <option value="Ethiopian Coffee Sets">Ethiopian Coffee Sets</option>
+                  <option value="Woven Baskets">Woven Baskets</option>
                 </select>
                 <ChevronDown className="absolute right-3 top-3.5 text-gray-400 w-5 h-5 pointer-events-none" />
               </div>

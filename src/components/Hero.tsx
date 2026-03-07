@@ -20,10 +20,14 @@ const Hero = () => {
           Empowering Local Artisans
         </p>
         <h1 className="text-white text-4xl md:text-5xl font-bold leading-tight mb-4 max-w-lg font-serif">
-          Turn Handmade<br />Skills Into Income
+          Turn Handmade
+          <br />
+          Skills Into Income
         </h1>
         <p className="text-white/80 text-sm leading-relaxed mb-7 max-w-sm">
-          Discover beautiful handmade products and support talented women creators in Ethiopia and beyond. We bridge the gap between traditional craft and the global market.
+          Discover beautiful handmade products and support talented women
+          creators in Ethiopia and beyond. We bridge the gap between traditional
+          craft and the global market.
         </p>
 
         <div className="flex items-center gap-3 flex-wrap mb-8">
@@ -33,7 +37,9 @@ const Hero = () => {
             </Button>
           </Link>
           <Link href="/products">
-            <Button variant="outline" className="border-white/60 text-white hover:bg-white/10 rounded-full px-6 h-10 text-sm font-medium bg-transparent">
+            <Button
+              variant="outline"
+              className="border-white/60 text-white hover:bg-white/10 rounded-full px-6 h-10 text-sm font-medium bg-transparent">
               Explore Products
             </Button>
           </Link>
@@ -42,21 +48,17 @@ const Hero = () => {
         {/* Social proof */}
         <div className="flex items-center gap-3">
           <div className="flex -space-x-2">
-            {[
-              "bg-amber-400",
-              "bg-rose-400",
-              "bg-[#5D2A12]",
-            ].map((color, i) => (
+            {["bg-amber-400", "bg-rose-400", "bg-[#5D2A12]"].map((color, i) => (
               <div
                 key={i}
-                className={`w-8 h-8 rounded-full border-2 border-white ${color} flex items-center justify-center text-white text-xs font-bold`}
-              >
+                className={`w-8 h-8 rounded-full border-2 border-white ${color} flex items-center justify-center text-white text-xs font-bold`}>
                 {i === 2 ? "+5k" : ""}
               </div>
             ))}
           </div>
           <p className="text-white/80 text-xs">
-            Joined by <span className="font-semibold text-white">5,000+</span> women creators this month
+            Joined by <span className="font-semibold text-white">5,000+</span>{" "}
+            women creators this month
           </p>
         </div>
       </div>

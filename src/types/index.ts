@@ -138,6 +138,36 @@ export type CreateProductRequest = {
   agent_id?: string;
 };
 
+// ================================
+// HOME PAGE / API RESPONSE TYPES
+// ================================
+export interface HomeProduct {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  quantity: number;
+  category: string;
+  images: string[];
+  is_featured: boolean;
+  views_count: number;
+  average_rating: number;
+  review_count: number;
+  seller_id: string;
+  agent_id: string | null;
+  created_at: string;
+}
+
+export interface HomePaginatedResponse {
+  success: boolean;
+  data: HomeProduct[];
+  count: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+  error: string | null;
+}
+
 export type PlaceOrderRequest = {
   product_id: string;
   seller_id: string;
@@ -163,11 +193,11 @@ export type SendMessageRequest = {
 
 export type AiGenerateRequest = {
   interaction_type:
-    | "caption_generation"
-    | "price_suggestion"
-    | "entrepreneurship_advice"
-    | "product_description"
-    | "general";
+  | "caption_generation"
+  | "price_suggestion"
+  | "entrepreneurship_advice"
+  | "product_description"
+  | "general";
   prompt: string;
   language?: "en" | "am" | "or" | "so";
   product_id?: string;
@@ -176,28 +206,99 @@ export type AiGenerateRequest = {
 // ================================
 // ENUMS / CONSTANTS
 // ================================
-export type UserRole = "buyer" | "guest" | "seller" | "agent" | "admin";
-export type OrderStatus =
-  | "pending"
-  | "confirmed"
-  | "shipped"
-  | "delivered"
-  | "cancelled";
-export type PaymentStatus = "pending" | "success" | "failed" | "refunded";
-export type PaymentMethod = "mpesa" | "telebirr" | "card" | "cash";
-export type NotificationType =
-  | "new_order"
-  | "order_update"
-  | "payment_success"
-  | "payment_failed"
-  | "new_message"
-  | "ai_suggestion"
-  | "system";
-export type MessageType = "text" | "image" | "order_ref";
-export type AiInteractionType =
-  | "caption_generation"
-  | "price_suggestion"
-  | "entrepreneurship_advice"
-  | "product_description"
-  | "general";
-export type SupportedLanguage = "en" | "am" | "or" | "so";
+// ================================
+// DOMAIN INTERFACES (AS REQUESTED)
+// ================================
+
+export interface User {
+  id: string;
+  email: string;
+  full_name: string;
+  phone: string | null;
+  role: 'buyer' | 'seller' | 'agent' | 'admin';
+  is_active: boolean;
+  created_at: string;
+  profile: SellerProfile | AgentProfile | null;
+}
+
+export interface SellerProfile {
+  id: string;
+  shop_name: string;
+  bio: string;
+  location: string;
+  is_verified: boolean;
+  verification_status: 'pending' | 'approved' | 'rejected';
+  verification_note: string | null;
+  profile_picture: string | null;
+  national_id: string;
+  years_of_experience?: number;
+}
+
+export interface AgentProfile {
+  id: string;
+  bio: string;
+  location: string;
+  commission_rate: number;
+  total_earnings: number;
+  is_verified: boolean;
+  verification_status: 'pending' | 'approved' | 'rejected';
+  profile_picture: string | null;
+  national_id: string;
+  city?: string;
+  operating_area?: string;
+  years_of_experience?: number;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  quantity: number;
+  category: string;
+  images: string[];
+  is_featured: boolean;
+  views_count: number;
+  average_rating: number;
+  review_count: number;
+  seller_id: string;
+  agent_id: string | null;
+  created_at: string;
+}
+
+export interface Order {
+  id: string;
+  buyer_id: string;
+  seller_id: string;
+  product_id: string;
+  agent_id: string | null;
+  quantity: number;
+  unit_price: number;
+  total_amount: number;
+  status: 'pending' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled';
+  delivery_address: string;
+  delivery_notes: string | null;
+  cancelled_reason: string | null;
+  created_at: string;
+}
+
+export interface Notification {
+  id: string;
+  user_id: string;
+  title: string;
+  body: string;
+  type: 'system' | 'order' | 'message' | 'promo';
+  is_read: boolean;
+  reference_id: string | null;
+  reference_type: string | null;
+  created_at: string;
+}
+
+export interface AuthUser {
+  id: string;
+  email: string;
+  full_name: string;
+  role: 'buyer' | 'seller' | 'agent' | 'admin';
+  access_token: string;
+  refresh_token: string;
+}

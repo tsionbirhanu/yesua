@@ -1,27 +1,27 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import HowItWorks from "@/components/Howitworks";
-import FeaturedProducts from "@/components/Featuredproducts";
-import NoSmartphone from "@/components/Nosmartphone";
-import DeliveryPartner from "@/components/Deliverypartner";
-import CTA from "@/components/CTA";
-import Footer from "@/components/Footer";
+import Navbar from "@/components/home/Navbar";
+import HeroSection from "@/components/home/HeroSection";
+import FeaturedProducts from "@/components/home/FeaturedProducts";
+import CategoriesStrip from "@/components/home/CategoriesStrip";
+import LatestProducts from "@/components/home/LatestProducts";
+import HowItWorks from "@/components/home/HowItWorks";
+import SellerCTABanner from "@/components/home/SellerCTABanner";
+import HomeFooter from "@/components/home/Footer";
 
 export default function HomePage() {
   return (
     <main className="min-h-screen">
-      {/* Navbar floats over Hero */}
-      <div className="relative">
-        <Navbar />
-        <Hero />
-      </div>
+      <Navbar />
 
-      <HowItWorks />
-      <FeaturedProducts />
-      <NoSmartphone />
-      <DeliveryPartner />
-      <CTA />
-      <Footer />
+      {/* Push content below fixed navbar */}
+      <div className="pt-16">
+        <HeroSection />
+        <FeaturedProducts />
+        <CategoriesStrip />
+        <LatestProducts />
+        <HowItWorks />
+        <SellerCTABanner />
+        <HomeFooter />
+      </div>
     </main>
   );
 }

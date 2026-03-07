@@ -30,14 +30,20 @@ const Login = () => {
         setError(data.error || "Login failed");
         return;
       }
-      localStorage.setItem("access_token", data.data.access_token);
-      localStorage.setItem("user", JSON.stringify(data.data.user));
+      localStorage.setItem("yesua_user", JSON.stringify({
+        id: data.data.user.id,
+        email: data.data.user.email,
+        full_name: data.data.user.full_name,
+        role: data.data.user.role,
+        access_token: data.data.access_token,
+        refresh_token: data.data.refresh_token,
+      }));
       const role: string = data.data.user.role;
       const redirectMap: Record<string, string> = {
-        buyer: "/buyer",
-        seller: "/seller",
-        agent: "/agent",
-        admin: "/admin",
+        buyer: "/dashboard/buyer",
+        seller: "/dashboard/seller",
+        agent: "/dashboard/agent",
+        admin: "/dashboard/admin",
       };
       router.push(redirectMap[role] ?? "/");
     } catch {
@@ -135,7 +141,7 @@ const Login = () => {
             <p className="mt-8 text-center text-sm text-gray-500">
               Do not have an account?{" "}
               <Link
-                href="/signup"
+                href="/register"
                 className="text-[#8B4513] font-semibold hover:underline">
                 Register
               </Link>

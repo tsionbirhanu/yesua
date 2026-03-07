@@ -252,13 +252,13 @@ VALUES
     '00000000-0000-0000-0000-000000000031',
     '00000000-0000-0000-0000-000000000011',
     'ETH-NAT-S001', 'Fatima Ali', '+251911100011',
-    'Master weaver from Addis Ababa with over 12 years of experience creating traditional Ethiopian textiles and hand-crafted silver jewelry. Each piece tells a story of our heritage.',
+    'Master weaver from Addis Ababa with 5 years of experience creating traditional Ethiopian textiles and hand-crafted silver jewelry. Each piece tells a story of our heritage.',
     'Addis Ababa, Bole Sub-city',
     'Fatima Handcraft Studio',
     'Traditional Ethiopian textiles, handwoven fabrics, and silver jewelry crafted with love and precision. Every item is made by hand using techniques passed down through generations.',
     'profile-pictures/sellers/fatima-ali.jpg',
     TRUE, TRUE, 'approved',
-    now() - INTERVAL '30 days', 12
+    now() - INTERVAL '30 days', 5
   ),
   -- ── Seller 2: Tigist Haile ──────────────────────────────
   (
@@ -325,7 +325,7 @@ VALUES
     'Digital entrepreneur supporting artisan women in Addis Ababa and Bahir Dar. I help low-literacy sellers list their products, manage orders, and grow their online businesses.',
     'Addis Ababa, Kirkos Sub-city',
     'profile-pictures/agents/selam-girma.jpg',
-    0.10, 4850.00,
+    0.10, 850.00,
     TRUE, TRUE, 'approved',
     now() - INTERVAL '45 days', 3,
     'Addis Ababa & Bahir Dar Region', 'Addis Ababa'
@@ -338,7 +338,7 @@ VALUES
     'Female entrepreneur from Gondar supporting artisan sellers across Northern Ethiopia. Specializing in leather and traditional arts. Fluent in Amharic, Tigrinya, and English.',
     'Gondar, Amhara Region',
     'profile-pictures/agents/beza-negash.jpg',
-    0.12, 7200.00,
+    0.12, 0.00,
     TRUE, TRUE, 'approved',
     now() - INTERVAL '40 days', 5,
     'Gondar, Axum & Dire Dawa', 'Gondar'

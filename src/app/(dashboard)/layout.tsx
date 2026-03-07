@@ -2,15 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
-const ROLE_PATHS: Record<string, string> = {
-  buyer: "/buyer",
-  seller: "/seller",
-  agent: "/agent",
-  admin: "/admin",
-};
-
-export default function DashboardLayout({
+export default function DashboardGate({
   children,
 }: {
   children: React.ReactNode;
@@ -20,15 +14,14 @@ export default function DashboardLayout({
   const [authorized, setAuthorized] = useState(false);
 
   useEffect(() => {
-    const token = localStorage.getItem("access_token");
-    const userStr = localStorage.getItem("user");
+    const userStr = localStorage.getItem("yesua_user");
 
-    if (!token || !userStr) {
+    if (!userStr) {
       router.replace("/login");
       return;
     }
 
-    let user: { role?: string } = {};
+    let user: any = {};
     try {
       user = JSON.parse(userStr);
     } catch {
@@ -36,18 +29,18 @@ export default function DashboardLayout({
       return;
     }
 
-    const role = user.role ?? "";
-    const expectedPath = ROLE_PATHS[role];
-
-    // Admin can access /admin, other roles are locked to their own path
-    if (!expectedPath) {
+    const role = user.role;
+    if (!role) {
       router.replace("/login");
       return;
     }
 
-    // If the user is on a path that doesn't match their role, redirect them
-    if (!pathname.startsWith(expectedPath)) {
-      router.replace(expectedPath);
+    // Role-based path enforcement
+    const pathParts = pathname.split('/');
+    const currentDashboardRole = pathParts[2]; // /dashboard/[role]/...
+
+    if (currentDashboardRole && currentDashboardRole !== role) {
+      router.replace(`/dashboard/${role}`);
       return;
     }
 
@@ -55,11 +48,7 @@ export default function DashboardLayout({
   }, [pathname, router]);
 
   if (!authorized) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FFF4E6]">
-        <div className="text-[#5D2A12] text-sm font-medium">Loading…</div>
-      </div>
-    );
+    return <LoadingSpinner fullPage />;
   }
 
   return <>{children}</>;
