@@ -1,7 +1,9 @@
+import Signup from "@/components/SignUp";
+import Login from "@/components/Login"; 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <h1>YESUA � Homepage</h1>
-    </div>
+    <main>
+      <Signup />
+    </main>
   );
 }
