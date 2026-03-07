@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
     if (price === undefined || price === null || Number(price) < 0) {
       return errorResponse("price must be a number >= 0", 400);
     }
-    if (quantity === undefined || quantity === null || Number(quantity) < 0) {
+    if (quantity !== undefined && quantity !== null && Number(quantity) < 0) {
       return errorResponse("quantity must be a number >= 0", 400);
     }
 
@@ -122,14 +122,27 @@ export async function POST(req: NextRequest) {
       }
       resolvedAgentId = agentRow.id;
 
-      // Agent must supply a seller_id in the body (they list on behalf of a seller)
-      if (!body.seller_id) {
-        return errorResponse(
-          "Agents must provide a seller_id to list a product on behalf of a seller",
-          400,
-        );
+      // If seller_id is not provided, automatically use the first linked seller.
+      if (body.seller_id) {
+        resolvedSellerId = body.seller_id;
+      } else {
+        const { data: relation } = await supabaseAdmin
+          .from("agent_sellers")
+          .select("seller_id")
+          .eq("agent_id", agentRow.id)
+          .order("created_at", { ascending: true })
+          .limit(1)
+          .maybeSingle();
+
+        if (!relation?.seller_id) {
+          return errorResponse(
+            "No seller linked to this agent yet. Link a seller first.",
+            400,
+          );
+        }
+
+        resolvedSellerId = relation.seller_id;
       }
-      resolvedSellerId = body.seller_id;
     }
 
     // ── Insert product ──
@@ -141,7 +154,7 @@ export async function POST(req: NextRequest) {
         name,
         description,
         price: Number(price),
-        quantity: Number(quantity),
+        quantity: Number(quantity ?? 1),
         category,
         images: images ?? [],
         is_featured: is_featured ?? false,

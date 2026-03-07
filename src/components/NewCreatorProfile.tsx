@@ -5,35 +5,23 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Camera, Loader2 } from "lucide-react";
 
-type CreateCreatorPayload = {
-  email: string;
-  password: string;
-  full_name: string;
-  phone: string;
-  national_id: string;
-  location: string;
-  bio: string;
-  shop_name: string;
-  shop_description: string;
-  years_of_experience: number;
-  profile_picture?: string;
+type ProductForm = {
+  name: string;
+  description: string;
+  category: string;
+  price: number;
+  image_url: string;
 };
 
 const NewCreatorProfile = () => {
   const router = useRouter();
 
-  const [form, setForm] = useState<CreateCreatorPayload>({
-    email: "",
-    password: "",
-    full_name: "",
-    phone: "",
-    national_id: "",
-    location: "",
-    bio: "",
-    shop_name: "",
-    shop_description: "",
-    years_of_experience: 0,
-    profile_picture: "",
+  const [form, setForm] = useState<ProductForm>({
+    name: "",
+    description: "",
+    category: "",
+    price: 0,
+    image_url: "",
   });
 
   const [photoFile, setPhotoFile] = useState<File | null>(null);
@@ -42,10 +30,7 @@ const NewCreatorProfile = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const previewUrl = useMemo(() => {
-    if (form.profile_picture) return form.profile_picture;
-    return "";
-  }, [form.profile_picture]);
+  const previewUrl = useMemo(() => form.image_url || "", [form.image_url]);
 
   const token =
     typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
@@ -69,11 +54,11 @@ const NewCreatorProfile = () => {
       const data = await res.json();
 
       if (!res.ok || !data?.success) {
-        throw new Error(data?.error || "Failed to upload profile picture");
+        throw new Error(data?.error || "Failed to upload image");
       }
 
       const uploadedUrl = data?.data?.url as string;
-      setForm((prev) => ({ ...prev, profile_picture: uploadedUrl }));
+      setForm((prev) => ({ ...prev, image_url: uploadedUrl }));
       return uploadedUrl;
     } finally {
       setUploadingPhoto(false);
@@ -86,25 +71,28 @@ const NewCreatorProfile = () => {
     setSuccess("");
 
     if (!token) {
-      setError("Please log in as admin first.");
+      setError("Please log in first.");
       return;
     }
 
     setSubmitting(true);
 
     try {
-      let photoUrl = form.profile_picture || "";
+      let photoUrl = form.image_url || "";
       if (photoFile && !photoUrl) {
         photoUrl = await uploadPhoto();
       }
 
-      const payload: CreateCreatorPayload = {
-        ...form,
-        years_of_experience: Number(form.years_of_experience || 0),
-        profile_picture: photoUrl || undefined,
+      const payload = {
+        name: form.name,
+        description: form.description,
+        category: form.category,
+        price: Number(form.price),
+        quantity: 1,
+        images: photoUrl ? [photoUrl] : [],
       };
 
-      const res = await fetch("/api/admin/creators", {
+      const res = await fetch("/api/products", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -116,12 +104,12 @@ const NewCreatorProfile = () => {
       const data = await res.json();
 
       if (!res.ok || !data?.success) {
-        throw new Error(data?.error || "Failed to create creator profile");
+        throw new Error(data?.error || "Failed to post product");
       }
 
-      setSuccess("Creator profile created successfully.");
+      setSuccess("Product posted successfully. Redirecting to buyer page...");
       setTimeout(() => {
-        router.push("/ManageCreators/seller-dashboard");
+        router.push("/buyer");
       }, 700);
     } catch (err) {
       const message = err instanceof Error ? err.message : "Something went wrong";
@@ -138,132 +126,73 @@ const NewCreatorProfile = () => {
           href="/ManageCreators"
           className="inline-flex items-center gap-2 text-[#5C2D18] font-semibold hover:opacity-80 transition-opacity"
         >
-          <ArrowLeft size={16} /> Back to Manage Creators
+          <ArrowLeft size={16} /> Back
         </Link>
 
         <div className="mt-5 bg-white rounded-4xl p-6 md:p-10 border border-gray-100 shadow-sm">
           <h1 className="text-3xl font-serif font-bold text-[#2D333D]">
-            New Creator Profile
+            Post Product
           </h1>
           <p className="text-sm text-gray-500 mt-1">
-            Upload a profile photo and save creator information to your database.
+            Add photo, description, category, and money to publish your product.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <form
+            onSubmit={handleSubmit}
+            className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6"
+          >
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700">Full Name</label>
+              <label className="text-sm font-semibold text-gray-700">Product Name</label>
               <input
                 required
-                value={form.full_name}
-                onChange={(e) => setForm((prev) => ({ ...prev, full_name: e.target.value }))}
+                value={form.name}
+                onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
                 className="w-full p-3 border border-gray-200 rounded-xl"
-                placeholder="e.g. Elena Rose"
+                placeholder="e.g. Handmade Basket"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700">Email</label>
+              <label className="text-sm font-semibold text-gray-700">Category</label>
               <input
                 required
-                type="email"
-                value={form.email}
-                onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
+                value={form.category}
+                onChange={(e) => setForm((prev) => ({ ...prev, category: e.target.value }))}
                 className="w-full p-3 border border-gray-200 rounded-xl"
-                placeholder="creator@example.com"
+                placeholder="Textiles, Jewelry, Food..."
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700">Password</label>
+              <label className="text-sm font-semibold text-gray-700">Money (Price)</label>
               <input
                 required
-                type="password"
-                minLength={8}
-                value={form.password}
-                onChange={(e) => setForm((prev) => ({ ...prev, password: e.target.value }))}
-                className="w-full p-3 border border-gray-200 rounded-xl"
-                placeholder="Minimum 8 characters"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700">National ID</label>
-              <input
-                required
-                value={form.national_id}
-                onChange={(e) => setForm((prev) => ({ ...prev, national_id: e.target.value }))}
-                className="w-full p-3 border border-gray-200 rounded-xl"
-                placeholder="ETH-123456"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700">Phone</label>
-              <input
-                value={form.phone}
-                onChange={(e) => setForm((prev) => ({ ...prev, phone: e.target.value }))}
-                className="w-full p-3 border border-gray-200 rounded-xl"
-                placeholder="+251..."
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700">Location</label>
-              <input
-                value={form.location}
-                onChange={(e) => setForm((prev) => ({ ...prev, location: e.target.value }))}
-                className="w-full p-3 border border-gray-200 rounded-xl"
-                placeholder="District/City"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700">Shop Name</label>
-              <input
-                value={form.shop_name}
-                onChange={(e) => setForm((prev) => ({ ...prev, shop_name: e.target.value }))}
-                className="w-full p-3 border border-gray-200 rounded-xl"
-                placeholder="Elena Crafts"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700">Years of Experience</label>
-              <input
                 type="number"
-                min={0}
-                value={form.years_of_experience}
+                value={form.price}
                 onChange={(e) =>
-                  setForm((prev) => ({ ...prev, years_of_experience: Number(e.target.value || 0) }))
+                  setForm((prev) => ({ ...prev, price: Number(e.target.value || 0) }))
                 }
                 className="w-full p-3 border border-gray-200 rounded-xl"
+                placeholder="0"
               />
             </div>
 
             <div className="space-y-2 md:col-span-2">
-              <label className="text-sm font-semibold text-gray-700">Bio</label>
+              <label className="text-sm font-semibold text-gray-700">Description</label>
               <textarea
-                rows={3}
-                value={form.bio}
-                onChange={(e) => setForm((prev) => ({ ...prev, bio: e.target.value }))}
+                rows={4}
+                required
+                value={form.description}
+                onChange={(e) =>
+                  setForm((prev) => ({ ...prev, description: e.target.value }))
+                }
                 className="w-full p-3 border border-gray-200 rounded-xl resize-none"
-                placeholder="Short creator bio"
+                placeholder="Describe the product..."
               />
             </div>
 
             <div className="space-y-2 md:col-span-2">
-              <label className="text-sm font-semibold text-gray-700">Shop Description</label>
-              <textarea
-                rows={3}
-                value={form.shop_description}
-                onChange={(e) => setForm((prev) => ({ ...prev, shop_description: e.target.value }))}
-                className="w-full p-3 border border-gray-200 rounded-xl resize-none"
-                placeholder="What does this creator sell?"
-              />
-            </div>
-
-            <div className="space-y-2 md:col-span-2">
-              <label className="text-sm font-semibold text-gray-700">Profile Photo</label>
+              <label className="text-sm font-semibold text-gray-700">Product Photo</label>
               <div className="border-2 border-dashed border-orange-200 rounded-2xl p-6 bg-orange-50/30">
                 <div className="flex flex-col md:flex-row md:items-center gap-4">
                   <label className="inline-flex w-fit items-center gap-2 px-4 py-2 bg-[#5C2D18] text-white rounded-xl cursor-pointer hover:bg-[#4a2413] transition-colors">
@@ -275,7 +204,7 @@ const NewCreatorProfile = () => {
                       onChange={(e) => {
                         const file = e.target.files?.[0] ?? null;
                         setPhotoFile(file);
-                        setForm((prev) => ({ ...prev, profile_picture: "" }));
+                        setForm((prev) => ({ ...prev, image_url: "" }));
                       }}
                     />
                   </label>
@@ -287,7 +216,9 @@ const NewCreatorProfile = () => {
                       disabled={uploadingPhoto}
                       className="inline-flex w-fit items-center gap-2 px-4 py-2 border border-[#5C2D18] text-[#5C2D18] rounded-xl disabled:opacity-60"
                     >
-                      {uploadingPhoto ? <Loader2 className="animate-spin" size={16} /> : null}
+                      {uploadingPhoto ? (
+                        <Loader2 className="animate-spin" size={16} />
+                      ) : null}
                       {uploadingPhoto ? "Uploading..." : "Upload Now"}
                     </button>
                   ) : null}
@@ -297,24 +228,28 @@ const NewCreatorProfile = () => {
                   <div className="mt-4">
                     <img
                       src={previewUrl}
-                      alt="Creator profile preview"
-                      className="w-24 h-24 rounded-full object-cover border border-gray-200"
+                      alt="Product preview"
+                      className="w-28 h-28 rounded-xl object-cover border border-gray-200"
                     />
                   </div>
                 ) : (
                   <p className="text-xs text-gray-500 mt-3">
-                    Choose image then click Upload Now. URL will be saved in database.
+                    Choose image and upload. The URL will be saved with the product.
                   </p>
                 )}
               </div>
             </div>
 
             {error ? (
-              <p className="md:col-span-2 text-sm text-red-600 bg-red-50 px-3 py-2 rounded-lg">{error}</p>
+              <p className="md:col-span-2 text-sm text-red-600 bg-red-50 px-3 py-2 rounded-lg">
+                {error}
+              </p>
             ) : null}
 
             {success ? (
-              <p className="md:col-span-2 text-sm text-green-700 bg-green-50 px-3 py-2 rounded-lg">{success}</p>
+              <p className="md:col-span-2 text-sm text-green-700 bg-green-50 px-3 py-2 rounded-lg">
+                {success}
+              </p>
             ) : null}
 
             <div className="md:col-span-2 flex justify-end gap-3">
@@ -330,7 +265,7 @@ const NewCreatorProfile = () => {
                 className="inline-flex items-center gap-2 px-6 py-3 bg-[#5C2D18] text-white rounded-xl font-bold disabled:opacity-60"
               >
                 {submitting ? <Loader2 className="animate-spin" size={16} /> : null}
-                {submitting ? "Saving..." : "Save Creator Profile"}
+                {submitting ? "Posting..." : "Post & Redirect to Buyer"}
               </button>
             </div>
           </form>

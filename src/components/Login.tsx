@@ -36,8 +36,8 @@ const Login = () => {
       const redirectMap: Record<string, string> = {
         buyer: "/buyer",
         seller: "/seller",
-        agent: "/agent",
-        admin: "/admin",
+        agent: "/ManageCreators",
+        admin: "/ManageCreators",
       };
       router.push(redirectMap[role] ?? "/");
     } catch {

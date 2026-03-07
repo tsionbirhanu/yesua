@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   ShoppingBag, Heart, Search, Bell, Menu, X, Star, Package,
   Home, Compass, Settings, LogOut, ChevronRight, MapPin,
@@ -72,8 +73,56 @@ function StatusBadge({ status }: { status: keyof typeof STATUS_CONFIG }) {
 }
 
 export default function BuyerDashboardPage() {
+  const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [activeNav, setActiveNav] = useState("Home");
+  const [profile, setProfile] = useState<{ full_name?: string; email?: string } | null>(null);
+  const [latestProducts, setLatestProducts] = useState<
+    Array<{
+      id: string;
+      name: string;
+      category: string;
+      price: number;
+      images: string[];
+      description: string | null;
+    }>
+  >([]);
+
+  useEffect(() => {
+    const token = localStorage.getItem("access_token");
+    if (!token) {
+      router.push("/login");
+      return;
+    }
+
+    fetch("/api/auth/me", {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d?.data) setProfile(d.data);
+      })
+      .catch(() => {});
+
+    fetch("/api/products?page=1&limit=8")
+      .then((r) => r.json())
+      .then((d) => {
+        if (Array.isArray(d?.data)) {
+          setLatestProducts(d.data);
+        }
+      })
+      .catch(() => {});
+  }, [router]);
+
+  const buyerName = profile?.full_name ?? "Buyer";
+  const buyerEmail = profile?.email ?? "";
+  const buyerInitials = buyerName
+    .trim()
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2) || "BU";
 
   return (
     <div className="flex h-screen bg-[#faf7f4] overflow-hidden">
@@ -97,11 +146,12 @@ export default function BuyerDashboardPage() {
 
         <div className="flex items-center gap-3 px-5 py-4 border-b border-white/10">
           <Avatar className="h-10 w-10 ring-2 ring-amber-400/60">
-            <AvatarFallback className="bg-amber-400 text-[#5f230c] font-bold text-sm">AT</AvatarFallback>
+            <AvatarFallback className="bg-amber-400 text-[#5f230c] font-bold text-sm">{buyerInitials}</AvatarFallback>
           </Avatar>
           <div className="min-w-0">
-            <p className="text-sm font-semibold truncate">Amira Tadesse</p>
+            <p className="text-sm font-semibold truncate">{buyerName}</p>
             <p className="text-xs text-amber-300">Buyer</p>
+            <p className="text-[10px] text-white/70 truncate">{buyerEmail}</p>
           </div>
         </div>
 
@@ -143,7 +193,7 @@ export default function BuyerDashboardPage() {
               <span className="absolute top-1.5 right-1.5 h-2 w-2 bg-amber-400 rounded-full" />
             </button>
             <Avatar className="h-8 w-8">
-              <AvatarFallback className="bg-amber-400 text-[#5f230c] font-bold text-xs">AT</AvatarFallback>
+              <AvatarFallback className="bg-amber-400 text-[#5f230c] font-bold text-xs">{buyerInitials}</AvatarFallback>
             </Avatar>
           </div>
         </header>
@@ -155,13 +205,13 @@ export default function BuyerDashboardPage() {
           <div className="bg-gradient-to-r from-[#5f230c] via-[#7a2e0f] to-amber-800 px-6 py-8">
             <div className="max-w-5xl mx-auto flex items-center gap-4">
               <Avatar className="h-16 w-16 ring-4 ring-amber-400/80 shrink-0">
-                <AvatarFallback className="bg-amber-400 text-[#5f230c] text-xl font-bold">AT</AvatarFallback>
+                <AvatarFallback className="bg-amber-400 text-[#5f230c] text-xl font-bold">{buyerInitials}</AvatarFallback>
               </Avatar>
               <div className="text-white">
                 <p className="text-amber-200 text-sm mb-0.5">Welcome back,</p>
-                <h1 className="text-2xl font-bold">Amira Tadesse</h1>
+                <h1 className="text-2xl font-bold">{buyerName}</h1>
                 <p className="text-white/70 text-sm flex items-center gap-1 mt-1">
-                  <MapPin size={13} /> Addis Ababa, Ethiopia
+                  <MapPin size={13} /> {buyerEmail || "Buyer account"}
                 </p>
               </div>
               <div className="ml-auto hidden sm:block">
@@ -198,6 +248,35 @@ export default function BuyerDashboardPage() {
           </div>
 
           <div className="max-w-5xl mx-auto px-6 py-6 space-y-8">
+
+            {/* ── Latest Posted Products (real fetched data) ── */}
+            <section>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-lg font-bold text-stone-800">Latest Posted Products</h2>
+              </div>
+              {latestProducts.length ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {latestProducts.map((item) => (
+                    <Card key={item.id} className="bg-white border-0 ring-1 ring-stone-200 shadow-sm overflow-hidden">
+                      <div className="h-36 bg-stone-100 flex items-center justify-center overflow-hidden">
+                        {item.images?.[0] ? (
+                          <img src={item.images[0]} alt={item.name} className="w-full h-full object-cover" />
+                        ) : (
+                          <Package size={30} className="text-stone-300" />
+                        )}
+                      </div>
+                      <CardContent className="py-3">
+                        <p className="text-sm font-semibold text-stone-800 line-clamp-2">{item.name}</p>
+                        <p className="text-xs text-stone-400">{item.category}</p>
+                        <p className="text-sm font-bold text-[#5f230c] mt-1">{Number(item.price).toLocaleString()} ETB</p>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-sm text-stone-500">No posted products yet.</p>
+              )}
+            </section>
 
             {/* ── Recent Orders ── */}
             <section>

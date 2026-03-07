@@ -46,6 +46,12 @@ export default function DashboardLayout({
     }
 
     // If the user is on a path that doesn't match their role, redirect them
+    // Exception: allow everyone to open /buyer for cross-role product preview.
+    if (pathname.startsWith("/buyer")) {
+      setAuthorized(true);
+      return;
+    }
+
     if (!pathname.startsWith(expectedPath)) {
       router.replace(expectedPath);
       return;

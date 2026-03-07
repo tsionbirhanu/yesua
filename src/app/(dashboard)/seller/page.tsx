@@ -318,16 +318,17 @@ export default function SellerDashboardPage() {
         {/* Seller mini-profile */}
         <div className="flex items-center gap-3 px-5 py-4 border-b border-white/10">
           <Avatar className="h-10 w-10 ring-2 ring-amber-400/60">
-            <AvatarImage src="" />
+            <AvatarImage src={avatar} />
             <AvatarFallback className="bg-amber-400 text-[#5f230c] font-bold text-sm">
-              FA
+              {initials}
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0">
-            <p className="text-sm font-semibold truncate">Fatima Ali</p>
+            <p className="text-sm font-semibold truncate">{name}</p>
             <p className="text-xs text-amber-300 truncate">
-              Fatima Handcraft Studio
+              {shopName}
             </p>
+            <p className="text-[10px] text-white/70 truncate">{profile?.email ?? ""}</p>
           </div>
         </div>
 
@@ -351,7 +352,7 @@ export default function SellerDashboardPage() {
 
         {/* Logout */}
         <div className="p-4 border-t border-white/10">
-          <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-white/70 hover:text-white hover:bg-white/10 transition-colors">
+          <button onClick={handleLogout} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-white/70 hover:text-white hover:bg-white/10 transition-colors">
             <LogOut size={18} />
             Sign Out
           </button>
@@ -382,7 +383,7 @@ export default function SellerDashboardPage() {
             </button>
             <Avatar className="h-8 w-8">
               <AvatarFallback className="bg-amber-400 text-[#5f230c] font-bold text-xs">
-                FA
+                {initials}
               </AvatarFallback>
             </Avatar>
           </div>
@@ -396,9 +397,9 @@ export default function SellerDashboardPage() {
               {/* Avatar with camera button */}
               <div className="relative shrink-0">
                 <Avatar className="h-24 w-24 ring-4 ring-amber-400/80">
-                  <AvatarImage src="" />
+                  <AvatarImage src={avatar} />
                   <AvatarFallback className="bg-amber-400 text-[#5f230c] text-2xl font-bold">
-                    FA
+                    {initials}
                   </AvatarFallback>
                 </Avatar>
                 <button className="absolute bottom-0 right-0 h-7 w-7 bg-amber-400 rounded-full flex items-center justify-center shadow-md">
@@ -409,19 +410,18 @@ export default function SellerDashboardPage() {
               {/* Info */}
               <div className="flex-1 text-white min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <h1 className="text-2xl font-bold">Fatima Ali</h1>
-                  <Badge className="bg-amber-400/20 text-amber-200 border border-amber-400/30 text-xs">
-                    <Award size={11} className="mr-1" /> Verified Seller
-                  </Badge>
+                  <h1 className="text-2xl font-bold">{name}</h1>
+                  {isVerified ? (
+                    <Badge className="bg-amber-400/20 text-amber-200 border border-amber-400/30 text-xs">
+                      <Award size={11} className="mr-1" /> Verified Seller
+                    </Badge>
+                  ) : null}
                 </div>
                 <p className="text-amber-200 text-sm flex items-center gap-1 mb-2">
-                  <MapPin size={13} /> Addis Ababa, Bole Sub-city
+                  <MapPin size={13} /> {location || "Location not set"}
                 </p>
                 <p className="text-white/80 text-sm leading-relaxed max-w-xl">
-                  &quot;Crafting handmade artisan textiles using traditional
-                  techniques passed down through generations. Each piece carries
-                  a story of heritage, beauty, and the cultural landscape of the
-                  highlands.&quot;
+                  {bio || "Complete your seller bio in profile settings."}
                 </p>
               </div>
 

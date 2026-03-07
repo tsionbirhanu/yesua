@@ -1,6 +1,6 @@
 "use client";
 
-import React, { FormEvent, useRef, useState } from 'react';
+import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { 
@@ -20,6 +20,12 @@ type CreatorForm = {
   shop_name: string;
   shop_description: string;
   years_of_experience: number;
+};
+
+type CurrentUser = {
+  full_name?: string;
+  email?: string;
+  role?: string;
 };
 
 const initialForm: CreatorForm = {
@@ -45,6 +51,23 @@ const ManageCreators = () => {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [currentUser, setCurrentUser] = useState<CurrentUser | null>(null);
+
+  useEffect(() => {
+    const token = localStorage.getItem('access_token');
+    if (!token) return;
+
+    fetch('/api/auth/me', {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.success && data?.data) {
+          setCurrentUser(data.data);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -213,8 +236,8 @@ const ManageCreators = () => {
 
             <div className="flex items-center gap-4">
               <div className="text-right">
-                <p className="text-[14px] font-bold text-gray-800 leading-tight">Sarah Jenkins</p>
-                <p className="text-[11px] text-gray-500 font-medium">ID: #4421</p>
+                <p className="text-[14px] font-bold text-gray-800 leading-tight">{currentUser?.full_name || 'User'}</p>
+                <p className="text-[11px] text-gray-500 font-medium">{currentUser?.email || 'No email'}</p>
               </div>
               <div className="w-11 h-11 rounded-full bg-[#5E6B6B] border border-gray-100 shadow-sm flex items-center justify-center overflow-hidden">
                  {/* This matches the dark grey circle in the screenshot */}
@@ -230,7 +253,7 @@ const ManageCreators = () => {
             <p className="text-sm text-gray-500 mt-1">Onboard and support women listing their local products.</p>
           </div>
           <Link href="/ManageCreators/new" className="flex items-center gap-2 px-6 py-3 bg-[#5C2D18] text-white rounded-xl font-bold text-sm shadow-lg shadow-orange-900/20 hover:bg-[#4a2413] transition-all">
-            <Plus size={18} /> New Creator Profile
+            <Plus size={18} /> Upload Product
           </Link>
         </div>
 
