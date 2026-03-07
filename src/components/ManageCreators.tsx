@@ -1,13 +1,148 @@
 "use client";
 
-import React from 'react';
+import React, { FormEvent, useRef, useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { 
   Users, ShoppingBag, BarChart3, Settings, 
   Search, Bell, Plus, Camera, Phone, 
-  MessageSquare, CheckCircle2, MapPin 
+  MessageSquare, CheckCircle2, MapPin, Loader2
 } from 'lucide-react';
 
+type CreatorForm = {
+  full_name: string;
+  email: string;
+  password: string;
+  national_id: string;
+  phone: string;
+  location: string;
+  bio: string;
+  shop_name: string;
+  shop_description: string;
+  years_of_experience: number;
+};
+
+const initialForm: CreatorForm = {
+  full_name: '',
+  email: '',
+  password: '',
+  national_id: '',
+  phone: '',
+  location: '',
+  bio: '',
+  shop_name: '',
+  shop_description: '',
+  years_of_experience: 0,
+};
+
 const ManageCreators = () => {
+  const router = useRouter();
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [form, setForm] = useState<CreatorForm>(initialForm);
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string>('');
+  const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({
+      ...prev,
+      [name]: name === 'years_of_experience' ? Number(value || 0) : value,
+    }));
+  };
+
+  const uploadProfilePicture = async (token: string) => {
+    if (!photoFile) return '';
+
+    setUploading(true);
+
+    try {
+      const formData = new FormData();
+      formData.append('file', photoFile);
+
+      const res = await fetch('/api/upload/profile-picture', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.error || 'Failed to upload profile picture');
+      }
+
+      return data?.data?.url as string;
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const clearForm = () => {
+    setForm(initialForm);
+    setPhotoFile(null);
+    setPhotoPreview('');
+    setError('');
+    setSuccess('');
+  };
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError('');
+    setSuccess('');
+
+    const token = localStorage.getItem('access_token');
+    if (!token) {
+      setError('Please login as admin first.');
+      return;
+    }
+
+    setSaving(true);
+
+    try {
+      let profilePicture = '';
+      if (photoFile) {
+        profilePicture = await uploadProfilePicture(token);
+      }
+
+      const payload = {
+        ...form,
+        profile_picture: profilePicture || undefined,
+      };
+
+      const res = await fetch('/api/admin/creators', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.error || 'Failed to save creator');
+      }
+
+      setSuccess('Creator profile saved successfully. Redirecting to Seller Dashboard...');
+      setForm(initialForm);
+      setPhotoFile(null);
+      setPhotoPreview('');
+      setTimeout(() => {
+        router.push('/ManageCreators/seller-dashboard');
+      }, 700);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Something went wrong';
+      setError(message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#FDF8F3] flex font-sans">
       {/* Sidebar Navigation */}
@@ -33,9 +168,9 @@ const ManageCreators = () => {
           <button className="w-full flex items-center gap-3 px-4 py-3 text-gray-500 hover:bg-white/50 rounded-xl transition-colors">
             <ShoppingBag size={20} /> Orders
           </button>
-          <button className="w-full flex items-center gap-3 px-4 py-3 text-gray-500 hover:bg-white/50 rounded-xl transition-colors">
-            <BarChart3 size={20} /> Analytics
-          </button>
+          <Link href="/ManageCreators/seller-dashboard" className="w-full flex items-center gap-3 px-4 py-3 text-gray-500 hover:bg-white/50 rounded-xl transition-colors">
+            <BarChart3 size={20} /> Seller Dashboard
+          </Link>
           <button className="w-full flex items-center gap-3 px-4 py-3 text-gray-500 hover:bg-white/50 rounded-xl transition-colors">
             <Settings size={20} /> Settings
           </button>
@@ -94,19 +229,19 @@ const ManageCreators = () => {
             <h1 className="text-3xl font-serif font-bold text-[#2D333D]">Manage Creators</h1>
             <p className="text-sm text-gray-500 mt-1">Onboard and support women listing their local products.</p>
           </div>
-          <button className="flex items-center gap-2 px-6 py-3 bg-[#5C2D18] text-white rounded-xl font-bold text-sm shadow-lg shadow-orange-900/20 hover:bg-[#4a2413] transition-all">
+          <Link href="/ManageCreators/new" className="flex items-center gap-2 px-6 py-3 bg-[#5C2D18] text-white rounded-xl font-bold text-sm shadow-lg shadow-orange-900/20 hover:bg-[#4a2413] transition-all">
             <Plus size={18} /> New Creator Profile
-          </button>
+          </Link>
         </div>
 
         {/* Dashboard Grid */}
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
           
           {/* LEFT/CENTER COLUMN: Form */}
-          <div className="xl:col-span-2 bg-white rounded-[32px] p-6 md:p-10 shadow-sm border border-gray-50">
+          <form onSubmit={handleSubmit} className="xl:col-span-2 bg-white rounded-4xl p-6 md:p-10 shadow-sm border border-gray-50">
             <div className="flex items-center gap-2 mb-8">
               <div className="p-1 bg-[#FDEEE7] rounded-full text-[#5C2D18] shadow-sm"><Plus size={14} strokeWidth={3} /></div>
-              <h2 className="font-serif font-bold text-xl text-gray-800">Quick List: New Product for Creator</h2>
+              <h2 className="font-serif font-bold text-xl text-gray-800">Create New Creator Profile</h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -114,55 +249,100 @@ const ManageCreators = () => {
               <div className="space-y-5">
                 <div>
                   <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Creator Name</label>
-                  <input type="text" placeholder="e.g. Maria Silva" className="w-full p-4 border border-gray-100 rounded-xl bg-gray-50/30 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#5C2D18]" />
+                  <input name="full_name" value={form.full_name} onChange={handleChange} type="text" placeholder="e.g. Maria Silva" className="w-full p-4 border border-gray-100 rounded-xl bg-gray-50/30 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#5C2D18]" required />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Email</label>
+                    <input name="email" value={form.email} onChange={handleChange} type="email" placeholder="creator@example.com" className="w-full p-4 border border-gray-100 rounded-xl bg-gray-50/30 focus:bg-white focus:outline-none" required />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Password</label>
+                    <input name="password" value={form.password} onChange={handleChange} type="password" minLength={8} placeholder="At least 8 characters" className="w-full p-4 border border-gray-100 rounded-xl bg-gray-50/30 focus:bg-white focus:outline-none" required />
+                  </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Phone Number</label>
-                    <input type="text" placeholder="+251...." className="w-full p-4 border border-gray-100 rounded-xl bg-gray-50/30 focus:bg-white focus:outline-none" />
+                    <input name="phone" value={form.phone} onChange={handleChange} type="text" placeholder="+251...." className="w-full p-4 border border-gray-100 rounded-xl bg-gray-50/30 focus:bg-white focus:outline-none" />
                   </div>
                   <div>
                     <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Location</label>
-                    <input type="text" placeholder="District/City" className="w-full p-4 border border-gray-100 rounded-xl bg-gray-50/30 focus:bg-white focus:outline-none" />
+                    <input name="location" value={form.location} onChange={handleChange} type="text" placeholder="District/City" className="w-full p-4 border border-gray-100 rounded-xl bg-gray-50/30 focus:bg-white focus:outline-none" />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Product Details</label>
-                  <textarea rows={4} placeholder="Hand-woven basket with floral patterns..." className="w-full p-4 border border-gray-100 rounded-xl bg-gray-50/30 focus:bg-white focus:outline-none resize-none" />
+                  <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">National ID</label>
+                  <input name="national_id" value={form.national_id} onChange={handleChange} type="text" placeholder="ID number" className="w-full p-4 border border-gray-100 rounded-xl bg-gray-50/30 focus:bg-white focus:outline-none" required />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Creator Bio</label>
+                  <textarea name="bio" value={form.bio} onChange={handleChange} rows={3} placeholder="Short creator bio..." className="w-full p-4 border border-gray-100 rounded-xl bg-gray-50/30 focus:bg-white focus:outline-none resize-none" />
                 </div>
               </div>
 
               {/* Form Side 2 (Photo Upload) */}
               <div className="space-y-5">
                 <div>
-                  <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Listing Price (USD)</label>
-                  <div className="relative">
-                    <span className="absolute left-4 top-4 text-gray-400 font-medium">$</span>
-                    <input type="text" placeholder="0.00" className="w-full pl-8 p-4 border border-gray-100 rounded-xl bg-gray-50/30 focus:bg-white focus:outline-none" />
-                  </div>
+                  <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Shop Name</label>
+                  <input name="shop_name" value={form.shop_name} onChange={handleChange} type="text" placeholder="e.g. Handmade by Maria" className="w-full p-4 border border-gray-100 rounded-xl bg-gray-50/30 focus:bg-white focus:outline-none" />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Product Photos</label>
-                  <div className="border-2 border-dashed border-blue-100 rounded-2xl p-10 flex flex-col items-center justify-center bg-blue-50/10 cursor-pointer hover:bg-blue-50/30 transition-all group">
-                    <Camera className="text-gray-400 mb-3 group-hover:scale-110 transition-transform" size={36} />
-                    <p className="text-xs font-bold text-gray-800">Click to upload or drag photos</p>
-                    <p className="text-[10px] text-gray-400 mt-1 italic">Up to 5 high-res photos</p>
-                  </div>
-                  <div className="flex gap-3 mt-4">
-                    <div className="w-14 h-14 bg-[#C5BDB0] rounded-xl shadow-inner transition-transform hover:scale-105"></div>
-                    <div className="w-14 h-14 bg-[#F5D7B1] rounded-xl shadow-inner transition-transform hover:scale-105"></div>
+                  <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Shop Description</label>
+                  <textarea name="shop_description" value={form.shop_description} onChange={handleChange} rows={3} placeholder="What does this creator sell?" className="w-full p-4 border border-gray-100 rounded-xl bg-gray-50/30 focus:bg-white focus:outline-none resize-none" />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Years of Experience</label>
+                  <input name="years_of_experience" value={form.years_of_experience} onChange={handleChange} type="number" min={0} className="w-full p-4 border border-gray-100 rounded-xl bg-gray-50/30 focus:bg-white focus:outline-none" />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Profile Photo</label>
+                  <div className="border-2 border-dashed border-blue-100 rounded-2xl p-10 flex flex-col items-center justify-center bg-blue-50/10 transition-all group">
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/png,image/jpeg,image/jpg,image/webp"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0] ?? null;
+                        setPhotoFile(file);
+                        setPhotoPreview(file ? URL.createObjectURL(file) : '');
+                      }}
+                    />
+                    <button type="button" onClick={() => fileInputRef.current?.click()} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#5C2D18] text-white font-semibold hover:bg-[#4a2413]">
+                      <Camera size={16} /> Upload Image
+                    </button>
+                    <p className="text-xs font-bold text-gray-800 mt-3">PNG, JPG, JPEG, WEBP</p>
+                    <p className="text-[10px] text-gray-400 mt-1 italic">Maximum 3MB</p>
+
+                    {photoFile ? (
+                      <p className="text-xs text-gray-600 mt-2">Selected: {photoFile.name}</p>
+                    ) : null}
+
+                    {photoPreview ? (
+                      <img src={photoPreview} alt="Profile preview" className="w-16 h-16 rounded-full object-cover mt-4 border border-gray-100" />
+                    ) : null}
                   </div>
                 </div>
               </div>
             </div>
 
+            {error ? (
+              <p className="text-sm text-red-600 bg-red-50 px-3 py-2 rounded-lg mt-6">{error}</p>
+            ) : null}
+
+            {success ? (
+              <p className="text-sm text-green-700 bg-green-50 px-3 py-2 rounded-lg mt-6">{success}</p>
+            ) : null}
+
             <div className="flex justify-end gap-6 items-center mt-12">
-              <button className="text-sm font-bold text-gray-400 hover:text-gray-600 transition-colors">Clear Form</button>
-              <button className="px-10 py-4 bg-[#5C2D18] text-white rounded-xl font-bold text-sm shadow-xl shadow-[#5C2D18]/20 hover:bg-[#4a2413]">
-                Save & Publish Listing
+              <button type="button" onClick={clearForm} className="text-sm font-bold text-gray-400 hover:text-gray-600 transition-colors">Clear Form</button>
+              <button type="submit" disabled={saving || uploading} className="px-10 py-4 bg-[#5C2D18] text-white rounded-xl font-bold text-sm shadow-xl shadow-[#5C2D18]/20 hover:bg-[#4a2413] disabled:opacity-70 inline-flex items-center gap-2">
+                {saving || uploading ? <Loader2 className="animate-spin" size={16} /> : null}
+                {saving || uploading ? 'Saving...' : 'Save & Publish'}
               </button>
             </div>
-          </div>
+          </form>
 
           {/* RIGHT COLUMN: Notifications & Map */}
           <div className="space-y-8">
@@ -198,7 +378,7 @@ const ManageCreators = () => {
                 <MapPin className="text-[#5C2D18]" size={18} />
                 <h3 className="font-bold text-[#2D333D]">Creator Density</h3>
               </div>
-              <div className="aspect-square bg-[#EEF2FF] rounded-[24px] overflow-hidden relative border border-gray-50">
+              <div className="aspect-square bg-[#EEF2FF] rounded-3xl overflow-hidden relative border border-gray-50">
                  <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-4 py-2 rounded-full shadow-2xl flex items-center gap-2 border border-gray-100">
                    <div className="w-2.5 h-2.5 bg-[#5C2D18] rounded-full animate-pulse"></div>
