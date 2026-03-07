@@ -93,7 +93,7 @@ export default function HandmadeMarketplace() {
         {/* Product Grid - Exactly as image */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {PRODUCTS.map((product) => (
-            <Card key={product.id} className="group border-none shadow-sm bg-white rounded-[24px] p-3 flex flex-col transition-all">
+            <Card key={product.id} className="group border-none shadow-sm bg-white rounded-[24px] pb-3 flex flex-col transition-all">
               <div className="relative aspect-square rounded-[18px] overflow-hidden bg-[#F5F5F5]">
                 <img src={product.img} alt={product.name} className="object-cover w-full h-full" />
                 {product.tag && (
