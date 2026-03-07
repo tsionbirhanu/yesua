@@ -41,7 +41,6 @@ const ManageCreators = () => {
           </button>
         </nav>
 
-        {/* Your Impact Card */}
         <div className="mt-20 bg-[#FDEEE7] p-5 rounded-2xl space-y-4">
           <h3 className="text-[10px] font-bold text-[#5C2D18] uppercase tracking-widest">Your Impact</h3>
           <div className="flex justify-between items-center text-xs text-gray-600">
