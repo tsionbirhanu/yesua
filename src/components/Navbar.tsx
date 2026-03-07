@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 
 const Navbar = () => {
@@ -7,19 +8,25 @@ const Navbar = () => {
       <div className="flex items-center justify-between bg-white/90 backdrop-blur-sm rounded-full px-5 py-3 shadow-sm">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
-          <img 
-            src="/images/logo.svg" 
-            alt="YESUA Logo" 
-            className="h-20 w-auto object-contain" 
+          <Image
+            src="/images/logo.svg"
+            alt="YESUA Logo"
+            width={160}
+            height={60}
+            className="h-25 w-auto object-contain"
           />
         </Link>
 
         {/* Nav links */}
         <div className="hidden md:flex items-center gap-8">
-          <Link href="/products" className="text-sm text-gray-700 hover:text-[#5D2A12] transition-colors font-medium">
+          <Link
+            href="/products"
+            className="text-sm text-gray-700 hover:text-[#5D2A12] transition-colors font-medium">
             Products
           </Link>
-          <Link href="/about" className="text-sm text-gray-700 hover:text-[#5D2A12] transition-colors font-medium">
+          <Link
+            href="/about"
+            className="text-sm text-gray-700 hover:text-[#5D2A12] transition-colors font-medium">
             About us
           </Link>
         </div>
@@ -27,7 +34,9 @@ const Navbar = () => {
         {/* Auth buttons */}
         <div className="flex items-center gap-3">
           <Link href="/login">
-            <Button variant="outline" className="rounded-full border-gray-300 text-gray-700 hover:border-[#5D2A12] hover:text-[#5D2A12] text-sm h-9 px-5">
+            <Button
+              variant="outline"
+              className="rounded-full border-gray-300 text-gray-700 hover:border-[#5D2A12] hover:text-[#5D2A12] text-sm h-9 px-5">
               Login
             </Button>
           </Link>

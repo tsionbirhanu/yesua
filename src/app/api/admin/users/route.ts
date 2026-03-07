@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { requireRole } from "@/lib/utils/auth";
-import { errorResponse, successResponse } from "@/lib/utils/response";
+import { errorResponse, paginatedResponse } from "@/lib/utils/response";
 
 // GET /api/admin/users — admin only, returns all users with optional role/search filters
 export async function GET(req: NextRequest) {
@@ -38,8 +38,7 @@ export async function GET(req: NextRequest) {
     const { data, error, count } = await query;
     if (error) return errorResponse(error.message, 500);
 
-    const totalPages = Math.ceil((count ?? 0) / limit);
-    return successResponse(data, { count, page, pageSize: limit, totalPages });
+    return paginatedResponse(data ?? [], count ?? 0, page, limit);
   } catch (err: any) {
     return errorResponse(err.message ?? "Internal server error", 500);
   }

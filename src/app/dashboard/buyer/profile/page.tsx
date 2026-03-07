@@ -139,7 +139,7 @@ const BuyerProfilePage = () => {
               </div>
 
               <div className="space-y-3">
-                <label className="text-[10px] font-black text-gray-900 uppercase tracking-widest ml-1 text-gray-400">
+                <label className="text-[10px] font-black uppercase tracking-widest ml-1 text-gray-400">
                   Email Address (Cannot be changed)
                 </label>
                 <div className="relative opacity-60">

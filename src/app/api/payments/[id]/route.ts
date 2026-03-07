@@ -98,7 +98,7 @@ export async function PATCH(
 ) {
   try {
     const { id } = await params;
-    const { user, response } = await requireRole(req, ["admin"]);
+    const { response } = await requireRole(req, ["admin"]);
     if (response) return response;
 
     const body = (await req.json()) as {

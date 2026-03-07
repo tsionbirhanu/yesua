@@ -55,7 +55,7 @@ export async function GET(req: NextRequest) {
       const { data } = await supabaseAdmin
         .from("agents")
         .select(
-          "id, bio, location, commission_rate, total_earnings, is_verified, profile_picture",
+          "id, bio, location, operating_area, city, commission_rate, total_earnings, is_verified, profile_picture",
         )
         .eq("user_id", user.id)
         .single();

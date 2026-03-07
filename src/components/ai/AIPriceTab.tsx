@@ -1,18 +1,45 @@
 import React, { useState } from "react";
-import {
-  TrendingUp,
-  Sparkles,
-  Loader2,
-  Coins,
-  ChevronRight,
-} from "lucide-react";
+import { Loader2, Coins } from "lucide-react";
 import { useAI } from "@/hooks/useAI";
 import { AIPriceResult } from "./AIPriceResult";
 import { PriceResult } from "@/types/ai";
 
+type AIPricePayload = {
+  type?: string;
+} | null;
+
+const categories = [
+  "Gabi",
+  "Crochet",
+  "Handmade Jewelry",
+  "Traditional Dress - Women",
+  "Traditional Dress - Men",
+  "Handmade Bags",
+  "Ethiopian Coffee Sets",
+  "Woven Baskets",
+];
+
+const timeOptions = [
+  "< 1 hour",
+  "1-3 hours",
+  "4-8 hours",
+  "1-2 days",
+  "3+ days",
+];
+
+const skillLevels = ["Beginner", "Intermediate", "Advanced", "Expert"];
+
+const targetCustomers = [
+  "All",
+  "Local market",
+  "Urban professionals",
+  "Tourists",
+  "Export buyers",
+];
+
 interface AIPriceTabProps {
   language: "en" | "am";
-  initialPayload?: any;
+  initialPayload?: AIPricePayload;
   onClearPayload: () => void;
   token?: string | null;
 }
@@ -36,10 +63,13 @@ export const AIPriceTab: React.FC<AIPriceTabProps> = ({
   // Handle incoming payload
   React.useEffect(() => {
     if (initialPayload?.type) {
-      setFormData((prev) => ({ ...prev, type: initialPayload.type }));
+      setFormData((prev) => ({
+        ...prev,
+        type: initialPayload.type ?? prev.type,
+      }));
       onClearPayload();
     }
-  }, [initialPayload]);
+  }, [initialPayload, onClearPayload]);
 
   const [result, setResult] = useState<PriceResult | null>(null);
 
@@ -88,7 +118,7 @@ export const AIPriceTab: React.FC<AIPriceTabProps> = ({
             tips: ["Consider the local market", "Account for material costs"],
           });
         }
-      } catch (e) {
+      } catch {
         setResult({
           min_price: 1000,
           recommended_price: 1500,
@@ -97,7 +127,9 @@ export const AIPriceTab: React.FC<AIPriceTabProps> = ({
           tips: ["Consider the local market", "Account for material costs"],
         });
       }
-    } catch (err) {}
+    } catch {
+      // Hook-level error state already captures API errors.
+    }
   };
 
   const handleUsePrice = () => {

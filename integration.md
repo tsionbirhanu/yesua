@@ -4,7 +4,9 @@ Generated: 2026-03-07
 Workspace: `yesua`
 
 ## Scope
+
 This report audits:
+
 - Backend API route implementation under `src/app/api/**/route.ts`
 - Frontend integration under `src/app/dashboard/**`, `src/app/marketplace/**`, and AI components
 - Remaining mock-data usage and current compile blockers affecting integration quality
@@ -102,6 +104,7 @@ These pages use `fetch('/api/...')` and are integrated to backend routes:
 ## 3. Partially Implemented / Not Yet Fully Integrated
 
 ### A. Marketplace listing page still uses static mock dataset
+
 - File: `src/app/marketplace/page.tsx`
 - Evidence:
   - Contains `// Mock Data`
@@ -112,6 +115,7 @@ These pages use `fetch('/api/...')` and are integrated to backend routes:
   - Causes compile warning/error in Next app route due invalid export (`export const PRODUCTS`)
 
 ### B. Legacy route-group page still mock-based
+
 - File: `src/app/(dashboard)/agent/products/page.tsx`
 - Evidence:
   - Contains `// Simulated fetch`
@@ -121,6 +125,7 @@ These pages use `fetch('/api/...')` and are integrated to backend routes:
   - Creates maintenance confusion and compile noise
 
 ### C. Duplicate dashboard tree under `src/app/(dashboard)`
+
 - Files include:
   - `src/app/(dashboard)/admin/page.tsx`
   - `src/app/(dashboard)/agent/page.tsx`
@@ -135,22 +140,27 @@ These pages use `fetch('/api/...')` and are integrated to backend routes:
 These are active issues that still need fixing for a clean integrated build/runtime:
 
 1. Syntax error
+
 - `src/app/dashboard/buyer/favorites/page.tsx`
 - `useEffect` closes with `}, [];` instead of `}, []);`
 
 2. Next app route export rule violation
+
 - `src/app/marketplace/page.tsx`
 - `export const PRODUCTS = [...]` is invalid for route module exports
 
 3. Legacy route-group compile errors
+
 - `src/app/(dashboard)/**` files report unresolved module declarations and stale code paths
 - Root cause appears to be obsolete/duplicate route-group implementation
 
 4. Type/model conflicts
+
 - `src/types/index.ts`
 - Duplicate identifiers (`User`, `Product`, `Order`, `Notification`) declared as both type aliases and interfaces
 
 5. AI component quality issues
+
 - `src/components/ai/AIChatTab.tsx`
 - `src/components/ai/AIAdviceTab.tsx`
 - `src/components/ai/AIPriceTab.tsx`
@@ -174,14 +184,25 @@ These are active issues that still need fixing for a clean integrated build/runt
 ## 6. Integration Summary
 
 Implemented and integrated:
+
 - Backend API coverage: Strong and broad (auth, products, orders, payments, reviews, favorites, notifications, admin, uploads, AI)
 - Dashboard integration (`src/app/dashboard/**`): Mostly complete and API-backed
 
-Left to finish:
-- Replace static marketplace listing data with `/api/products` integration
-- Remove or migrate stale `src/app/(dashboard)` route-group pages
-- Fix current compile blockers (`buyer/favorites`, `marketplace/page` export, `types/index.ts`, AI tab errors)
+Recently completed:
+
+- Replaced static marketplace listing with live `/api/products` integration in `src/app/marketplace/page.tsx`
+- Removed stale `src/app/(dashboard)` route-group pages
+- Fixed compile blockers across:
+  - `src/app/dashboard/buyer/favorites/page.tsx`
+  - `src/app/marketplace/page.tsx`
+  - `src/types/index.ts`
+  - `src/components/ai/AIChatTab.tsx`
+  - `src/components/ai/AIAdviceTab.tsx`
+  - `src/components/ai/AIPriceTab.tsx`
+  - `src/app/api/admin/users/route.ts`
+  - `src/lib/utils/auth.ts` (via restored `UserRole` export)
 
 Overall status:
-- Core integration is mostly complete
-- Remaining work is focused on cleanup, one major listing-page migration, and compile stability hardening
+
+- Core integration is implemented and compile-stable (`npx tsc --noEmit` passes)
+- Remaining work is optional enhancement/refactor, not required integration blockers

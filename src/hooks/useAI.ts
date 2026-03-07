@@ -36,8 +36,9 @@ export const useAI = (providedToken?: string | null) => {
       }
 
       return data.data || data;
-    } catch (err: any) {
-      const message = err.message || "An unexpected error occurred";
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error ? err.message : "An unexpected error occurred";
       setError(message);
       throw err;
     } finally {

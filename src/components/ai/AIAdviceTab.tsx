@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import {
-  Lightbulb,
   ShoppingBag,
   Box,
   Share2,
@@ -13,9 +12,13 @@ import {
 } from "lucide-react";
 import { useAI } from "@/hooks/useAI";
 
+type AIAdvicePayload = {
+  question?: string;
+} | null;
+
 interface AIAdviceTabProps {
   language: "en" | "am";
-  initialPayload?: any;
+  initialPayload?: AIAdvicePayload;
   onClearPayload: () => void;
   token?: string | null;
 }
@@ -30,6 +33,27 @@ export const AIAdviceTab: React.FC<AIAdviceTabProps> = ({
   const [question, setQuestion] = useState("");
   const [result, setResult] = useState<string | null>(null);
 
+  const handleGetAdvice = React.useCallback(
+    async (q: string = question) => {
+      if (!q.trim()) return;
+
+      try {
+        const response = await callAI({
+          prompt: q,
+          interaction_type: "entrepreneurship_advice",
+          language,
+          context:
+            "User is an Ethiopian woman artisan selling handmade products on YESUA marketplace",
+        });
+
+        setResult(response.response || response);
+      } catch {
+        // Hook-level error state already captures API errors.
+      }
+    },
+    [callAI, language, question],
+  );
+
   // Handle incoming payload
   React.useEffect(() => {
     if (initialPayload?.question) {
@@ -37,7 +61,7 @@ export const AIAdviceTab: React.FC<AIAdviceTabProps> = ({
       handleGetAdvice(initialPayload.question);
       onClearPayload();
     }
-  }, [initialPayload]);
+  }, [initialPayload, handleGetAdvice, onClearPayload]);
 
   const quickAdvice = [
     {
@@ -71,22 +95,6 @@ export const AIAdviceTab: React.FC<AIAdviceTabProps> = ({
       topic: "work with YESUA agents",
     },
   ];
-
-  const handleGetAdvice = async (q: string = question) => {
-    if (!q.trim()) return;
-
-    try {
-      const response = await callAI({
-        prompt: q,
-        interaction_type: "entrepreneurship_advice",
-        language,
-        context:
-          "User is an Ethiopian woman artisan selling handmade products on YESUA marketplace",
-      });
-
-      setResult(response.response || response);
-    } catch (err) {}
-  };
 
   if (result) {
     return (

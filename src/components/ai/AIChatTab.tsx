@@ -1,14 +1,19 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Send, Sparkles, User, Bot, Loader2 } from "lucide-react";
+import { Send, Sparkles, Loader2 } from "lucide-react";
 import { AIMessageBubble, AITypingIndicator } from "./AIMessageBubble";
 import { AIQuickPrompts } from "./AIQuickPrompts";
 import { useAI } from "@/hooks/useAI";
-import { AIMessage } from "@/types/ai";
+import { AIMessage, AIRequest } from "@/types/ai";
+
+type AIChatPayload = {
+  type?: string;
+  name?: string;
+} | null;
 
 interface AIChatTabProps {
   language: "en" | "am";
   onLanguageToggle: () => void;
-  initialPayload?: any;
+  initialPayload?: AIChatPayload;
   onClearPayload: () => void;
   token?: string | null;
 }
@@ -25,26 +30,7 @@ export const AIChatTab: React.FC<AIChatTabProps> = ({
   const scrollRef = useRef<HTMLDivElement>(null);
   const { callAI, isLoading } = useAI(token);
 
-  // Handle incoming payload (e.g. from Generate Description button)
-  useEffect(() => {
-    if (
-      initialPayload?.type === "product_description" &&
-      initialPayload?.name
-    ) {
-      handleSend(
-        `Write a professional and engaging product description for my ${initialPayload.name}. Focus on handmade quality and Ethiopian heritage.`,
-      );
-      onClearPayload();
-    }
-  }, [initialPayload]);
-
-  useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
-  }, [messages, isLoading]);
-
-  const handleSend = async (text: string = input) => {
+  async function handleSend(text: string = input) {
     if (!text.trim() || isLoading) return;
 
     const userMsg: AIMessage = {
@@ -58,14 +44,15 @@ export const AIChatTab: React.FC<AIChatTabProps> = ({
     setInput("");
 
     try {
-      const interaction_type =
+      const interactionType: AIRequest["interaction_type"] =
         initialPayload?.type === "product_description"
           ? "product_description"
           : "general";
+
       const response = await callAI({
         prompt: text,
-        interaction_type: interaction_type as any,
-        language: language,
+        interaction_type: interactionType,
+        language,
       });
 
       const assistantMsg: AIMessage = {
@@ -76,19 +63,27 @@ export const AIChatTab: React.FC<AIChatTabProps> = ({
       };
 
       setMessages((prev) => [...prev, assistantMsg]);
-    } catch (err: any) {
-      // Error handled by hook, but we can show it in chat
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : "I am sorry, I am having trouble connecting right now. Please try again later.";
+
       const errorMsg: AIMessage = {
         id: (Date.now() + 1).toString(),
         role: "assistant",
-        content:
-          err.message ||
-          "I'm sorry, I'm having trouble connecting right now. Please try again later.",
+        content: message,
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, errorMsg]);
     }
-  };
+  }
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [messages, isLoading]);
 
   const handleUseDescription = (text: string) => {
     window.dispatchEvent(
@@ -113,9 +108,9 @@ export const AIChatTab: React.FC<AIChatTabProps> = ({
                 </h4>
               </div>
               <p className="text-sm text-gray-600 leading-relaxed font-medium">
-                I'm your YESUA business assistant. I'm here to help Ethiopian
-                women artisans grow their handmade businesses. How can I help
-                you today?
+                I&apos;m your YESUA business assistant. I&apos;m here to help
+                Ethiopian women artisans grow their handmade businesses. How can
+                I help you today?
               </p>
             </div>
 

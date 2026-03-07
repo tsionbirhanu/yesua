@@ -3,9 +3,9 @@ import type { Database } from "@/lib/supabase/database.types";
 // ================================
 // DATABASE TABLE TYPES
 // ================================
-export type User = Database["public"]["Tables"]["users"]["Row"];
-export type UserInsert = Database["public"]["Tables"]["users"]["Insert"];
-export type UserUpdate = Database["public"]["Tables"]["users"]["Update"];
+export type DbUser = Database["public"]["Tables"]["users"]["Row"];
+export type DbUserInsert = Database["public"]["Tables"]["users"]["Insert"];
+export type DbUserUpdate = Database["public"]["Tables"]["users"]["Update"];
 
 export type Seller = Database["public"]["Tables"]["sellers"]["Row"];
 export type SellerInsert = Database["public"]["Tables"]["sellers"]["Insert"];
@@ -15,15 +15,17 @@ export type Agent = Database["public"]["Tables"]["agents"]["Row"];
 export type AgentInsert = Database["public"]["Tables"]["agents"]["Insert"];
 export type AgentUpdate = Database["public"]["Tables"]["agents"]["Update"];
 
-export type Product = Database["public"]["Tables"]["products"]["Row"];
-export type ProductInsert = Database["public"]["Tables"]["products"]["Insert"];
-export type ProductUpdate = Database["public"]["Tables"]["products"]["Update"];
+export type DbProduct = Database["public"]["Tables"]["products"]["Row"];
+export type DbProductInsert =
+  Database["public"]["Tables"]["products"]["Insert"];
+export type DbProductUpdate =
+  Database["public"]["Tables"]["products"]["Update"];
 
 export type Category = Database["public"]["Tables"]["categories"]["Row"];
 
-export type Order = Database["public"]["Tables"]["orders"]["Row"];
-export type OrderInsert = Database["public"]["Tables"]["orders"]["Insert"];
-export type OrderUpdate = Database["public"]["Tables"]["orders"]["Update"];
+export type DbOrder = Database["public"]["Tables"]["orders"]["Row"];
+export type DbOrderInsert = Database["public"]["Tables"]["orders"]["Insert"];
+export type DbOrderUpdate = Database["public"]["Tables"]["orders"]["Update"];
 
 export type Payment = Database["public"]["Tables"]["payments"]["Row"];
 export type PaymentInsert = Database["public"]["Tables"]["payments"]["Insert"];
@@ -40,8 +42,9 @@ export type ConversationInsert =
 export type Message = Database["public"]["Tables"]["messages"]["Row"];
 export type MessageInsert = Database["public"]["Tables"]["messages"]["Insert"];
 
-export type Notification = Database["public"]["Tables"]["notifications"]["Row"];
-export type NotificationInsert =
+export type DbNotification =
+  Database["public"]["Tables"]["notifications"]["Row"];
+export type DbNotificationInsert =
   Database["public"]["Tables"]["notifications"]["Insert"];
 
 export type AiInteraction =
@@ -65,26 +68,26 @@ export type VerificationApplicationInsert =
 // ================================
 // EXTENDED / JOINED TYPES
 // ================================
-export type ProductWithSeller = Product & {
+export type ProductWithSeller = DbProduct & {
   sellers: Pick<
     Seller,
     "id" | "full_name" | "shop_name" | "location" | "profile_picture"
   >;
 };
 
-export type OrderWithDetails = Order & {
-  products: Pick<Product, "id" | "name" | "images" | "price">;
+export type OrderWithDetails = DbOrder & {
+  products: Pick<DbProduct, "id" | "name" | "images" | "price">;
   sellers: Pick<Seller, "id" | "full_name" | "shop_name" | "phone">;
-  users: Pick<User, "id" | "full_name" | "phone" | "email">;
+  users: Pick<DbUser, "id" | "full_name" | "phone" | "email">;
 };
 
 export type ConversationWithMessages = Conversation & {
   messages: Message[];
-  buyer: Pick<User, "id" | "full_name">;
-  seller: Pick<User, "id" | "full_name">;
+  buyer: Pick<DbUser, "id" | "full_name">;
+  seller: Pick<DbUser, "id" | "full_name">;
 };
 
-export type ProductWithReviews = Product & {
+export type ProductWithReviews = DbProduct & {
   product_reviews: ProductReview[];
   sellers: Pick<Seller, "id" | "full_name" | "shop_name" | "profile_picture">;
 };
@@ -193,11 +196,11 @@ export type SendMessageRequest = {
 
 export type AiGenerateRequest = {
   interaction_type:
-  | "caption_generation"
-  | "price_suggestion"
-  | "entrepreneurship_advice"
-  | "product_description"
-  | "general";
+    | "caption_generation"
+    | "price_suggestion"
+    | "entrepreneurship_advice"
+    | "product_description"
+    | "general";
   prompt: string;
   language?: "en" | "am" | "or" | "so";
   product_id?: string;
@@ -215,7 +218,7 @@ export interface User {
   email: string;
   full_name: string;
   phone: string | null;
-  role: 'buyer' | 'seller' | 'agent' | 'admin';
+  role: "buyer" | "seller" | "agent" | "admin";
   is_active: boolean;
   created_at: string;
   profile: SellerProfile | AgentProfile | null;
@@ -227,7 +230,7 @@ export interface SellerProfile {
   bio: string;
   location: string;
   is_verified: boolean;
-  verification_status: 'pending' | 'approved' | 'rejected';
+  verification_status: "pending" | "approved" | "rejected";
   verification_note: string | null;
   profile_picture: string | null;
   national_id: string;
@@ -241,7 +244,7 @@ export interface AgentProfile {
   commission_rate: number;
   total_earnings: number;
   is_verified: boolean;
-  verification_status: 'pending' | 'approved' | 'rejected';
+  verification_status: "pending" | "approved" | "rejected";
   profile_picture: string | null;
   national_id: string;
   city?: string;
@@ -275,7 +278,7 @@ export interface Order {
   quantity: number;
   unit_price: number;
   total_amount: number;
-  status: 'pending' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled';
+  status: "pending" | "confirmed" | "shipped" | "delivered" | "cancelled";
   delivery_address: string;
   delivery_notes: string | null;
   cancelled_reason: string | null;
@@ -287,7 +290,7 @@ export interface Notification {
   user_id: string;
   title: string;
   body: string;
-  type: 'system' | 'order' | 'message' | 'promo';
+  type: "system" | "order" | "message" | "promo";
   is_read: boolean;
   reference_id: string | null;
   reference_type: string | null;
@@ -298,7 +301,9 @@ export interface AuthUser {
   id: string;
   email: string;
   full_name: string;
-  role: 'buyer' | 'seller' | 'agent' | 'admin';
+  role: "buyer" | "seller" | "agent" | "admin";
   access_token: string;
   refresh_token: string;
 }
+
+export type UserRole = "buyer" | "seller" | "agent" | "admin" | "guest";
