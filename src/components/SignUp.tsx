@@ -38,8 +38,6 @@ const RegisterPage = () => {
   const [phone, setPhone] = useState("");
 
   // ── Seller / Agent fields ──
-  const [nationalId, setNationalId] = useState("");
-  const [nationalIdFile, setNationalIdFile] = useState<File | null>(null);
   const [location, setLocation] = useState("");
   const [shopName, setShopName] = useState("");
   const [bio, setBio] = useState("");
@@ -63,24 +61,6 @@ const RegisterPage = () => {
     setLoading(true);
 
     try {
-      let nationalIdImagePath: string | null = null;
-
-      // ── Upload national ID image first (seller / agent) ──
-      if ((role === "seller" || role === "agent") && nationalIdFile) {
-        const fd = new FormData();
-        fd.append("file", nationalIdFile);
-        const uploadRes = await fetch("/api/upload/national-id", {
-          method: "POST",
-          body: fd,
-        });
-        const uploadData = await uploadRes.json();
-        if (!uploadRes.ok) {
-          setError(uploadData.error || "Failed to upload National ID photo");
-          return;
-        }
-        nationalIdImagePath = uploadData.data.path as string;
-      }
-
       // ── Submit registration ──
       const payload: Record<string, unknown> = {
         full_name: fullName,
@@ -89,8 +69,6 @@ const RegisterPage = () => {
         role,
         phone: phone || undefined,
         location: location || undefined,
-        national_id: nationalId || undefined,
-        national_id_image: nationalIdImagePath || undefined,
         shop_name: shopName || undefined,
         bio: bio || undefined,
         years_of_experience: yearsOfExperience
@@ -124,7 +102,6 @@ const RegisterPage = () => {
   return (
     <div className="flex min-h-screen bg-[#FFF4E6] items-center justify-center p-4">
       <div className="flex flex-col md:flex-row w-full max-w-5xl bg-white rounded-[2.5rem] overflow-hidden shadow-sm">
-
         {/* Left Side: Form */}
         <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
           <div className="max-w-sm mx-auto w-full">
@@ -133,7 +110,6 @@ const RegisterPage = () => {
             </h1>
 
             <form onSubmit={handleSubmit} className="space-y-4">
-
               {/* ── Role selector ── */}
               <div className="space-y-1">
                 <Label className="text-xs text-gray-500 uppercase tracking-wide">
@@ -211,7 +187,9 @@ const RegisterPage = () => {
                 <Label className="text-xs text-gray-500 uppercase tracking-wide">
                   Phone number{" "}
                   {!isProfessional && (
-                    <span className="normal-case text-gray-400">(optional)</span>
+                    <span className="normal-case text-gray-400">
+                      (optional)
+                    </span>
                   )}
                 </Label>
                 <div className="flex gap-2">
@@ -234,51 +212,13 @@ const RegisterPage = () => {
               {/* ── Seller / Agent extra fields ── */}
               {isProfessional && (
                 <>
-                  {/* National ID number */}
-                  <div className="space-y-1">
-                    <Label className="text-xs text-gray-500 uppercase tracking-wide">
-                      National ID Number <span className="text-red-500">*</span>
-                    </Label>
-                    <Input
-                      placeholder="ID number on your card"
-                      value={nationalId}
-                      onChange={(e) => setNationalId(e.target.value)}
-                      required
-                      className="border-gray-200 h-10"
-                    />
-                  </div>
-
-                  {/* National ID photo */}
-                  <div className="space-y-1">
-                    <Label className="text-xs text-gray-500 uppercase tracking-wide">
-                      National ID Photo <span className="text-red-500">*</span>
-                    </Label>
-                    <div className="flex items-center gap-3">
-                      <label className="flex-1 cursor-pointer">
-                        <div className="flex items-center gap-2 h-10 px-3 border border-gray-200 rounded-md bg-gray-50 text-sm text-gray-400">
-                          <span className="flex-1 truncate">
-                            {nationalIdFile ? nationalIdFile.name : "Upload ID photo"}
-                          </span>
-                        </div>
-                        <input
-                          type="file"
-                          accept="image/jpeg,image/png,image/webp"
-                          onChange={(e) => setNationalIdFile(e.target.files?.[0] ?? null)}
-                          required
-                          className="hidden"
-                        />
-                      </label>
-                      <span className="text-[10px] text-gray-400 uppercase whitespace-nowrap">
-                        {nationalIdFile ? "File selected" : "No file"}
-                      </span>
-                    </div>
-                    <p className="text-xs text-gray-400">JPEG, PNG or WebP · max 5 MB</p>
-                  </div>
-
                   {/* Location */}
                   <div className="space-y-1">
                     <Label className="text-xs text-gray-500 uppercase tracking-wide">
-                      Location <span className="text-gray-400 normal-case">(optional)</span>
+                      Location{" "}
+                      <span className="text-gray-400 normal-case">
+                        (optional)
+                      </span>
                     </Label>
                     <Input
                       placeholder="City, Country"
@@ -292,7 +232,10 @@ const RegisterPage = () => {
                   {role === "seller" && (
                     <div className="space-y-1">
                       <Label className="text-xs text-gray-500 uppercase tracking-wide">
-                        Shop Name <span className="text-gray-400 normal-case">(optional)</span>
+                        Shop Name{" "}
+                        <span className="text-gray-400 normal-case">
+                          (optional)
+                        </span>
                       </Label>
                       <Input
                         placeholder="Your shop name"
@@ -308,7 +251,10 @@ const RegisterPage = () => {
                     <>
                       <div className="space-y-1">
                         <Label className="text-xs text-gray-500 uppercase tracking-wide">
-                          City <span className="text-gray-400 normal-case">(optional)</span>
+                          City{" "}
+                          <span className="text-gray-400 normal-case">
+                            (optional)
+                          </span>
                         </Label>
                         <Input
                           placeholder="City you operate in"
@@ -319,7 +265,10 @@ const RegisterPage = () => {
                       </div>
                       <div className="space-y-1">
                         <Label className="text-xs text-gray-500 uppercase tracking-wide">
-                          Operating Area <span className="text-gray-400 normal-case">(optional)</span>
+                          Operating Area{" "}
+                          <span className="text-gray-400 normal-case">
+                            (optional)
+                          </span>
                         </Label>
                         <Input
                           placeholder="Neighbourhood, district…"
@@ -334,7 +283,10 @@ const RegisterPage = () => {
                   {/* Bio */}
                   <div className="space-y-1">
                     <Label className="text-xs text-gray-500 uppercase tracking-wide">
-                      Bio <span className="text-gray-400 normal-case">(optional)</span>
+                      Bio{" "}
+                      <span className="text-gray-400 normal-case">
+                        (optional)
+                      </span>
                     </Label>
                     <textarea
                       rows={3}
@@ -348,7 +300,10 @@ const RegisterPage = () => {
                   {/* Years of experience */}
                   <div className="space-y-1">
                     <Label className="text-xs text-gray-500 uppercase tracking-wide">
-                      Years of Experience <span className="text-gray-400 normal-case">(optional)</span>
+                      Years of Experience{" "}
+                      <span className="text-gray-400 normal-case">
+                        (optional)
+                      </span>
                     </Label>
                     <Input
                       type="number"
@@ -379,17 +334,15 @@ const RegisterPage = () => {
                 type="submit"
                 disabled={loading}
                 className="w-full bg-[#5D2A12] hover:bg-[#4A210E] text-white h-11 rounded-md mt-2 transition-colors">
-                {loading
-                  ? isProfessional
-                    ? "Uploading & creating account…"
-                    : "Creating account…"
-                  : "Create Account"}
+                {loading ? "Creating account…" : "Create Account"}
               </Button>
             </form>
 
             <p className="mt-4 text-center text-sm text-gray-600">
               Already have an account?{" "}
-              <Link href="/login" className="text-[#8B4513] font-semibold hover:underline">
+              <Link
+                href="/login"
+                className="text-[#8B4513] font-semibold hover:underline">
                 Log in
               </Link>
             </p>

@@ -38,27 +38,6 @@ export async function POST(req: NextRequest) {
       return errorResponse("Password must be at least 8 characters", 400);
     }
 
-    if ((role === "seller" || role === "agent") && !national_id) {
-      return errorResponse(
-        "National ID number is required for sellers and agents",
-        400,
-      );
-    }
-
-    if ((role === "seller" || role === "agent") && !national_id_image) {
-      return errorResponse(
-        "National ID photo is required for sellers and agents",
-        400,
-      );
-    }
-
-    if ((role === "seller" || role === "agent") && !phone) {
-      return errorResponse(
-        "Phone number is required for sellers and agents",
-        400,
-      );
-    }
-
     // ── Step 1: Create Supabase Auth user ──
     const { data: authData, error: authError } =
       await supabaseAdmin.auth.admin.createUser({
@@ -122,17 +101,14 @@ export async function POST(req: NextRequest) {
         .from("sellers")
         .insert({
           user_id: userId,
-          national_id,
-          national_id_image: national_id_image || null,
+          national_id: national_id || null,
           full_name,
-          phone,
+          phone: phone || null,
           location: location || null,
           shop_name: shop_name || null,
           bio: bio || null,
           profile_picture: profile_picture || null,
-          years_of_experience: years_of_experience || 0,
-          verification_status: "pending",
-          is_verified: false,
+          is_verified: true,
           is_active: true,
         });
 
@@ -150,18 +126,14 @@ export async function POST(req: NextRequest) {
     if (role === "agent") {
       const { error: agentError } = await supabaseAdmin.from("agents").insert({
         user_id: userId,
-        national_id,
-        national_id_image: national_id_image || null,
+        national_id: national_id || null,
         full_name,
-        phone,
+        phone: phone || null,
         profile_picture: profile_picture || null,
         location: location || null,
-        city: city || null,
-        operating_area: operating_area || null,
-        years_of_experience: years_of_experience || 0,
+        bio: bio || null,
         commission_rate: 0.1,
-        verification_status: "pending",
-        is_verified: false,
+        is_verified: true,
         is_active: true,
       });
 
@@ -175,41 +147,10 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // ── Step 6: Create verification application ──
-    await supabaseAdmin.from("verification_applications").insert({
-      applicant_id: userId,
-      applicant_type: role,
-      national_id,
-      national_id_image,
-      profile_picture: profile_picture || null,
-      full_name,
-      phone,
-      status: "pending",
-    });
-
-    // ── Step 7: Create notification for admin ──
-    const { data: admins } = await supabaseAdmin
-      .from("users")
-      .select("id")
-      .eq("role", "admin");
-
-    if (admins && admins.length > 0) {
-      const adminNotifications = admins.map((admin: { id: string }) => ({
-        user_id: admin.id,
-        title: "New Verification Application",
-        body: `${full_name} has applied as a ${role} and needs verification.`,
-        type: "system",
-        reference_id: userId,
-        reference_type: role,
-      }));
-      await supabaseAdmin.from("notifications").insert(adminNotifications);
-    }
-
     return successResponse(
       {
-        message: `Account created successfully. Your ${role} profile is pending admin verification.`,
+        message: "Account created successfully",
         user: { id: userId, email, full_name, role },
-        verification_status: "pending",
       },
       201,
     );
