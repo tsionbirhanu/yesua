@@ -217,7 +217,11 @@ export default function ProductDetailPage() {
           setOrderError("Your session expired. Please log in again.");
           router.push(`/login?next=/marketplace/${id}`);
         } else {
-          setOrderError(data.error ?? data.message ?? "Failed to place order. Please try again.");
+          setOrderError(
+            data.error ??
+              data.message ??
+              "Failed to place order. Please try again.",
+          );
         }
       }
     } catch {
