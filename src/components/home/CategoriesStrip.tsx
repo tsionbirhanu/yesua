@@ -49,18 +49,6 @@ const CATEGORIES = [
     color: "bg-stone-50 text-stone-600 hover:bg-stone-100",
     ring: "ring-stone-200",
   },
-  {
-    icon: Coffee,
-    label: "Ethiopian Coffee Sets",
-    color: "bg-orange-50 text-orange-600 hover:bg-orange-100",
-    ring: "ring-orange-200",
-  },
-  {
-    icon: Package,
-    label: "Woven Baskets",
-    color: "bg-emerald-50 text-emerald-600 hover:bg-emerald-100",
-    ring: "ring-emerald-200",
-  },
 ];
 
 export default function CategoriesStrip() {
