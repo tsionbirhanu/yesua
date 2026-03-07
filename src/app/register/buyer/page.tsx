@@ -58,29 +58,31 @@ const RegisterBuyerPage = () => {
   return (
     <div className="min-h-screen bg-[#FFF4E6] flex items-center justify-center p-6">
       <div className="max-w-xl w-full bg-white rounded-[3rem] p-10 md:p-16 shadow-sm">
-        <Link href="/register" className="inline-flex items-center gap-2 text-gray-400 hover:text-gray-900 transition-colors font-bold text-sm mb-10">
+        <Link href="/register" className="inline-flex items-center gap-2 text-gray-400 hover:text-gray-900 transition-colors font-normal text-sm mb-10">
           <ArrowLeft size={16} />
           Back to selection
         </Link>
 
         <div className="flex items-center gap-4 mb-10">
-          <div className="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600">
+          <div className="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-primary-600">
             <ShoppingBag size={32} />
           </div>
           <div>
-            <h1 className="text-3xl font-black text-[#1a2b4b] tracking-tighter leading-tight">Buyer Account</h1>
-            <p className="text-gray-400 font-medium">Join as a shopper</p>
+            {/* Switched to font-serif to match Login page Heading */}
+            <h1 className="text-4xl font-serif text-[#1A3C34] leading-tight">Buyer Account</h1>
+            <p className="text-gray-500 font-normal">Join as a shopper</p>
           </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <label className="text-sm font-black text-gray-900 uppercase tracking-widest ml-1">Full Name</label>
+            {/* Updated labels to match Login page: font-normal, gray-500, no uppercase */}
+            <label className="text-sm font-normal text-gray-500 ml-1">Full Name</label>
             <input
               type="text"
               name="full_name"
               required
-              className="w-full h-14 bg-gray-50 border-2 border-gray-50 rounded-2xl px-6 outline-none focus:border-[#5f230c] focus:bg-white transition-all font-medium"
+              className="w-full h-14 bg-gray-50 border-2 border-gray-50 rounded-2xl px-6 outline-none focus:border-[#5f230c] focus:bg-white transition-all font-normal"
               placeholder="e.g. Abebe Kebede"
               value={formData.full_name}
               onChange={handleChange}
@@ -88,12 +90,12 @@ const RegisterBuyerPage = () => {
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-black text-gray-900 uppercase tracking-widest ml-1">Email Address</label>
+            <label className="text-sm font-normal text-gray-500 ml-1">Email Address</label>
             <input
               type="email"
               name="email"
               required
-              className="w-full h-14 bg-gray-50 border-2 border-gray-50 rounded-2xl px-6 outline-none focus:border-[#5f230c] focus:bg-white transition-all font-medium"
+              className="w-full h-14 bg-gray-50 border-2 border-gray-50 rounded-2xl px-6 outline-none focus:border-[#5f230c] focus:bg-white transition-all font-normal"
               placeholder="abebe@example.com"
               value={formData.email}
               onChange={handleChange}
@@ -101,11 +103,11 @@ const RegisterBuyerPage = () => {
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-black text-gray-900 uppercase tracking-widest ml-1">Phone (Optional)</label>
+            <label className="text-sm font-normal text-gray-500 ml-1">Phone (Optional)</label>
             <input
               type="tel"
               name="phone"
-              className="w-full h-14 bg-gray-50 border-2 border-gray-50 rounded-2xl px-6 outline-none focus:border-[#5f230c] focus:bg-white transition-all font-medium"
+              className="w-full h-14 bg-gray-50 border-2 border-gray-50 rounded-2xl px-6 outline-none focus:border-[#5f230c] focus:bg-white transition-all font-normal"
               placeholder="+251..."
               value={formData.phone}
               onChange={handleChange}
@@ -114,24 +116,24 @@ const RegisterBuyerPage = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <label className="text-sm font-black text-gray-900 uppercase tracking-widest ml-1">Password</label>
+              <label className="text-sm font-normal text-gray-500 ml-1">Password</label>
               <input
                 type="password"
                 name="password"
                 required
-                className="w-full h-14 bg-gray-50 border-2 border-gray-50 rounded-2xl px-6 outline-none focus:border-[#5f230c] focus:bg-white transition-all font-medium"
+                className="w-full h-14 bg-gray-50 border-2 border-gray-50 rounded-2xl px-6 outline-none focus:border-[#5f230c] focus:bg-white transition-all font-normal"
                 placeholder="••••••••"
                 value={formData.password}
                 onChange={handleChange}
               />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-black text-gray-900 uppercase tracking-widest ml-1">Confirm</label>
+              <label className="text-sm font-normal text-gray-500 ml-1">Confirm Password</label>
               <input
                 type="password"
                 name="confirm_password"
                 required
-                className="w-full h-14 bg-gray-50 border-2 border-gray-50 rounded-2xl px-6 outline-none focus:border-[#5f230c] focus:bg-white transition-all font-medium"
+                className="w-full h-14 bg-gray-50 border-2 border-gray-50 rounded-2xl px-6 outline-none focus:border-[#5f230c] focus:bg-white transition-all font-normal"
                 placeholder="••••••••"
                 value={formData.confirm_password}
                 onChange={handleChange}
@@ -142,7 +144,7 @@ const RegisterBuyerPage = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-16 bg-[#5f230c] text-white rounded-[1.25rem] font-black text-lg shadow-xl shadow-[#5f230c]/20 hover:bg-[#7a2e0f] hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3 disabled:opacity-70 disabled:hover:scale-100"
+            className="w-full h-16 bg-[#5f230c] text-white rounded-[1.25rem] font-normal text-lg shadow-xl shadow-[#5f230c]/20 hover:bg-[#7a2e0f] transition-all flex items-center justify-center gap-3 disabled:opacity-70"
           >
             {loading ? (
               <>
@@ -155,9 +157,9 @@ const RegisterBuyerPage = () => {
           </button>
         </form>
 
-        <p className="mt-10 text-center text-gray-500 font-bold">
+        <p className="mt-10 text-center text-gray-500 font-normal">
           Already have an account?{" "}
-          <Link href="/login" className="text-[#5f230c] hover:underline">
+          <Link href="/login" className="text-[#5f230c] font-semibold hover:underline">
             Login
           </Link>
         </p>
@@ -175,4 +177,3 @@ const RegisterBuyerPage = () => {
 };
 
 export default RegisterBuyerPage;
-
