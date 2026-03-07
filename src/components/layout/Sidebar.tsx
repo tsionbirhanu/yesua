@@ -67,9 +67,14 @@ const Sidebar: React.FC<SidebarProps> = ({ role }) => {
 
   return (
     <div className="w-72 bg-white border-r border-gray-100 flex flex-col h-full overflow-y-auto">
-      <div className="p-8 border-b border-gray-100 flex items-center gap-3">
-        <div className="w-10 h-10 bg-[#5f230c] rounded-xl flex items-center justify-center text-white font-black text-xl">Y</div>
-        <span className="text-2xl font-black text-gray-900 tracking-tighter">YESUA</span>
+      <div className="p-8 border-b border-gray-100">
+        <Link href="/" className="flex items-center gap-3">
+          <img 
+            src="/images/logo.svg" 
+            alt="YESUA Logo" 
+            className="h-16 w-auto object-contain" 
+          />
+        </Link>
       </div>
 
       <nav className="flex-1 py-6 px-4 space-y-1">

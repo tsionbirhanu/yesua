@@ -1,4 +1,4 @@
--- ============================================================
+﻿-- ============================================================
 -- YESUA MARKETPLACE — DATABASE SEED FILE
 -- ============================================================
 -- Description : Realistic development & testing data.
@@ -361,8 +361,9 @@ VALUES
 ON CONFLICT (agent_id, seller_id) DO NOTHING;
 
 
+
 -- ============================================================
--- SECTION 6 — PRODUCTS  (40 items · 8 categories × 5)
+-- SECTION 6 -- PRODUCTS  (8 items -- Ethiopian crafts)
 -- agent_id = NULL means the seller listed the product directly
 -- ============================================================
 
@@ -374,443 +375,129 @@ INSERT INTO public.products (
 )
 VALUES
 
--- ════════════════════════════════════════════════════════════
--- TEXTILES  (Fatima / seller 0031)
--- ════════════════════════════════════════════════════════════
+-- ====================================================
+-- GABI  (Fatima / seller 0031)
+-- ====================================================
   (
     '00000000-0000-0000-0000-000000001001',
     '00000000-0000-0000-0000-000000000031',
-    '00000000-0000-0000-0000-000000000041',     -- listed by Selam
-    'Ethiopian Handwoven Gabi',
-    'A premium handwoven Ethiopian Gabi (blanket/shawl) made from 100% organic cotton. The traditional white weave features subtle geometric pattern borders in blue and gold. Warm, lightweight, and perfect for cool evenings. Each piece takes 3–4 days to weave on a traditional hand loom.',
-    850.00, 12, 'Textiles',
-    ARRAY['product-images/textiles/gabi-white-001.jpg','product-images/textiles/gabi-white-002.jpg'],
+    '00000000-0000-0000-0000-000000000041',
+    'Handwoven Gabi Blanket',
+    'A premium handwoven Ethiopian Gabi (blanket/shawl) made from 100% organic cotton. The traditional white weave features subtle geometric pattern borders. Warm, lightweight, and perfect for cool evenings. Each piece takes 3-4 days to weave on a traditional hand loom.',
+    1200.00, 30, 'Gabi',
+    ARRAY['https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80',
+          'https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&q=80'],
     TRUE, TRUE, 243
   ),
+
+-- ====================================================
+-- HANDMADE JEWELRY  (Fatima / seller 0031)
+-- ====================================================
   (
     '00000000-0000-0000-0000-000000001002',
     '00000000-0000-0000-0000-000000000031',
-    NULL,
-    'Traditional Habesha Kemis',
-    'Elegant traditional Ethiopian Habesha Kemis (dress) hand-embroidered at the collar and cuffs with fine Tibeb patterns in red, gold, and green. Made from high-quality cotton fabric woven on traditional hand looms. Available in sizes S, M, L, XL.',
-    1200.00, 7, 'Textiles',
-    ARRAY['product-images/textiles/habesha-kemis-001.jpg','product-images/textiles/habesha-kemis-002.jpg'],
+    '00000000-0000-0000-0000-000000000041',
+    'Ethiopian Silver Necklace',
+    'Handcrafted sterling silver Ethiopian necklace featuring intricate filigree work inspired by ancient Ethiopian Orthodox church art. Each piece is unique and comes in a handmade fabric gift pouch.',
+    650.00, 20, 'Handmade Jewelry',
+    ARRAY['https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80',
+          'https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=800&q=80'],
     TRUE, TRUE, 389
   ),
+
+-- ====================================================
+-- TRADITIONAL DRESS - WOMEN  (Fatima / seller 0031)
+-- ====================================================
   (
     '00000000-0000-0000-0000-000000001003',
     '00000000-0000-0000-0000-000000000031',
     NULL,
-    'Handwoven Cotton Scarf',
-    'Lightweight cotton scarf handwoven in a diamond pattern with colorful striped borders. Versatile accessory perfect for any season. Available in indigo blue, terracotta red, and forest green. Dimensions: 180 cm × 60 cm.',
-    350.00, 25, 'Textiles',
-    ARRAY['product-images/textiles/cotton-scarf-001.jpg'],
-    TRUE, FALSE, 112
+    'Traditional Habesha Kemis',
+    'Elegant traditional Ethiopian Habesha Kemis (dress) hand-embroidered at the collar and cuffs with fine Tibeb patterns in red, gold, and green. Made from high-quality cotton fabric woven on traditional hand looms. Available in sizes S, M, L, XL.',
+    2500.00, 15, 'Traditional Dress - Women',
+    ARRAY['https://images.unsplash.com/photo-1594938298603-c8148c4b4571?w=800&q=80',
+          'https://images.unsplash.com/photo-1603217192634-61068e4d4bf9?w=800&q=80'],
+    TRUE, TRUE, 521
   ),
+
+-- ====================================================
+-- CROCHET  (Tigist / seller 0032)
+-- ====================================================
   (
     '00000000-0000-0000-0000-000000001004',
-    '00000000-0000-0000-0000-000000000031',
-    '00000000-0000-0000-0000-000000000041',     -- listed by Selam
-    'Netela Shawl — White & Gold',
-    'Traditional Ethiopian Netela — a fine, semi-transparent white cotton shawl with a handwoven golden Tibeb border. Worn daily by Ethiopian Orthodox Christian women. Measures 250 cm × 90 cm. Suitable for church, ceremonies, and casual draping.',
-    450.00, 18, 'Textiles',
-    ARRAY['product-images/textiles/netela-gold-001.jpg','product-images/textiles/netela-gold-002.jpg'],
-    TRUE, FALSE, 178
+    '00000000-0000-0000-0000-000000000032',
+    NULL,
+    'Handmade Crochet Table Runner',
+    'Beautiful hand-crocheted table runner featuring traditional Ethiopian cross motifs and geometric patterns in vibrant colors. Perfect for dining tables or as a decorative dresser runner. Size: 180 cm x 35 cm.',
+    380.00, 40, 'Crochet',
+    ARRAY['https://images.unsplash.com/photo-1612198273689-8c4cd1f4d2ed?w=800&q=80',
+          'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80'],
+    TRUE, FALSE, 112
   ),
+
+-- ====================================================
+-- ETHIOPIAN COFFEE SETS  (Tigist / seller 0032)
+-- ====================================================
   (
     '00000000-0000-0000-0000-000000001005',
+    '00000000-0000-0000-0000-000000000032',
+    '00000000-0000-0000-0000-000000000041',
+    'Ethiopian Clay Coffee Pot Set',
+    'Complete traditional Ethiopian coffee ceremony set -- hand-thrown clay jebena (coffee pot), 6 clay finjan cups, and a clay incense burner. Fired to high temperature for food safety. The perfect gift for coffee lovers.',
+    890.00, 25, 'Ethiopian Coffee Sets',
+    ARRAY['https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80',
+          'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80'],
+    TRUE, FALSE, 178
+  ),
+
+-- ====================================================
+-- GABI (MEN)  (Fatima / seller 0031)
+-- ====================================================
+  (
+    '00000000-0000-0000-0000-000000001006',
     '00000000-0000-0000-0000-000000000031',
     NULL,
-    'Hand-Embroidered Table Runner',
-    'Beautiful hand-embroidered table runner featuring traditional Ethiopian cross motifs and geometric patterns in vibrant colors on white cotton. Perfect for dining tables or as a decorative dresser runner. Size: 180 cm × 35 cm.',
-    280.00, 30, 'Textiles',
-    ARRAY['product-images/textiles/table-runner-001.jpg'],
+    'Men''s Traditional Netela Gabi',
+    'Traditional Ethiopian Netela Gabi for men -- a fine white cotton shawl with a handwoven border. Worn daily and for Orthodox Christian ceremonies. Measures 250 cm x 90 cm.',
+    950.00, 20, 'Gabi',
+    ARRAY['https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80'],
     TRUE, FALSE, 67
   ),
 
--- ════════════════════════════════════════════════════════════
--- JEWELRY  (Fatima / seller 0031)
--- ════════════════════════════════════════════════════════════
+-- ====================================================
+-- WOVEN BASKETS  (Tigist / seller 0032)
+-- ====================================================
   (
-    '00000000-0000-0000-0000-000000001011',
-    '00000000-0000-0000-0000-000000000031',
-    '00000000-0000-0000-0000-000000000041',     -- listed by Selam
-    'Silver Coptic Cross Necklace',
-    'Handcrafted sterling silver Coptic cross pendant on an 18-inch silver chain. The cross features intricate filigree work inspired by ancient Ethiopian Orthodox church art. Each piece is unique — no two are identical. Comes in a handmade fabric gift pouch.',
-    1500.00, 6, 'Jewelry',
-    ARRAY['product-images/jewelry/coptic-cross-001.jpg','product-images/jewelry/coptic-cross-002.jpg'],
-    TRUE, TRUE, 521
-  ),
-  (
-    '00000000-0000-0000-0000-000000001012',
-    '00000000-0000-0000-0000-000000000031',
-    NULL,
-    'Amber Bead Drop Earrings',
-    'Elegant drop earrings featuring natural Ethiopian amber beads hand-knotted on sterling silver hooks. The warm honey-gold tones of the amber complement both traditional and modern outfits. Bead size: 12 mm. Drop length: 4 cm.',
-    320.00, 15, 'Jewelry',
-    ARRAY['product-images/jewelry/amber-earrings-001.jpg'],
-    TRUE, FALSE, 204
-  ),
-  (
-    '00000000-0000-0000-0000-000000001013',
-    '00000000-0000-0000-0000-000000000031',
-    NULL,
-    'Handmade Beaded Necklace Set',
-    'Vibrant statement necklace set made with hand-rolled clay beads painted in traditional Ethiopian colors — red, yellow, green, and black. Comes as a matching set: one long strand (60 cm) and stud earrings. Lightweight and comfortable for all-day wear.',
-    480.00, 20, 'Jewelry',
-    ARRAY['product-images/jewelry/beaded-necklace-001.jpg','product-images/jewelry/beaded-necklace-002.jpg'],
-    TRUE, FALSE, 156
-  ),
-  (
-    '00000000-0000-0000-0000-000000001014',
-    '00000000-0000-0000-0000-000000000031',
-    NULL,
-    'Gold-Plated Ethiopian Anklet',
-    'Traditional Ethiopian ankle bracelet (kefit) made from hand-beaten copper with 18 k gold plating. Features dangling small bells that produce a gentle chime. Adjustable chain fits ankle sizes 20–24 cm. Popular for weddings and cultural ceremonies.',
-    650.00, 9, 'Jewelry',
-    ARRAY['product-images/jewelry/anklet-gold-001.jpg'],
-    TRUE, FALSE, 98
-  ),
-  (
-    '00000000-0000-0000-0000-000000001015',
-    '00000000-0000-0000-0000-000000000031',
-    '00000000-0000-0000-0000-000000000041',     -- listed by Selam
-    'Handmade Silver Cuff Bracelet',
-    'Wide cuff bracelet hand-hammered from pure silver with engraved traditional Ethiopian geometric patterns. Each bracelet is 3 cm wide and sized to fit most adult wrists (17–19 cm circumference). The organic hammer marks give each piece a one-of-a-kind finish.',
-    720.00, 11, 'Jewelry',
-    ARRAY['product-images/jewelry/silver-bracelet-001.jpg','product-images/jewelry/silver-bracelet-002.jpg'],
-    TRUE, TRUE, 317
-  ),
-
--- ════════════════════════════════════════════════════════════
--- POTTERY  (Tigist / seller 0032)
--- ════════════════════════════════════════════════════════════
-  (
-    '00000000-0000-0000-0000-000000001021',
-    '00000000-0000-0000-0000-000000000032',
-    '00000000-0000-0000-0000-000000000041',     -- listed by Selam
-    'Traditional Jebena (Coffee Pot)',
-    'Hand-thrown clay jebena (Ethiopian coffee pot) in the traditional Amhara style. The round base, long narrow neck, and flat spout allow for perfect coffee brewing. Comes with a clay lid. Fired to high temperature for food safety. Capacity: 1 liter. Height: 22 cm.',
-    380.00, 20, 'Pottery',
-    ARRAY['product-images/pottery/jebena-001.jpg','product-images/pottery/jebena-002.jpg'],
-    TRUE, TRUE, 412
-  ),
-  (
-    '00000000-0000-0000-0000-000000001022',
+    '00000000-0000-0000-0000-000000001007',
     '00000000-0000-0000-0000-000000000032',
     NULL,
-    'Hand-Painted Clay Vase',
-    'Elegant clay vase hand-painted with colorful traditional Ethiopian motifs — birds, plants, and geometric patterns. Each vase is one-of-a-kind. Suitable for dried or artificial flowers. Height: 28 cm, base diameter: 10 cm. Sealed inside with food-safe glaze.',
-    560.00, 14, 'Pottery',
-    ARRAY['product-images/pottery/clay-vase-001.jpg','product-images/pottery/clay-vase-002.jpg'],
-    TRUE, TRUE, 287
-  ),
-  (
-    '00000000-0000-0000-0000-000000001023',
-    '00000000-0000-0000-0000-000000000032',
-    NULL,
-    'Decorative Clay Bowl Set (3 pieces)',
-    'Set of 3 nested hand-thrown clay bowls in graduated sizes. Each bowl is decorated with incised geometric patterns and finished with a natural red-ochre clay slip. Food-safe. Ideal for serving wot and ayib alongside injera, or as decorative display pieces.',
-    750.00, 10, 'Pottery',
-    ARRAY['product-images/pottery/clay-bowl-set-001.jpg'],
-    TRUE, FALSE, 145
-  ),
-  (
-    '00000000-0000-0000-0000-000000001024',
-    '00000000-0000-0000-0000-000000000032',
-    NULL,
-    'Earthen Coffee Cup Set (6 pieces)',
-    'Set of 6 small hand-thrown clay drinking cups (finjan style) used in traditional Ethiopian coffee ceremonies. Each cup has a slightly different shape — a natural variation from hand-throwing. Glazed inside for easy cleaning. Height: 6 cm, capacity: 80 ml each.',
-    420.00, 16, 'Pottery',
-    ARRAY['product-images/pottery/clay-cups-set-001.jpg','product-images/pottery/clay-cups-set-002.jpg'],
-    TRUE, FALSE, 210
-  ),
-  (
-    '00000000-0000-0000-0000-000000001025',
-    '00000000-0000-0000-0000-000000000032',
-    '00000000-0000-0000-0000-000000000041',     -- listed by Selam
-    'Clay Incense Burner (Meketera)',
-    'Traditional Ethiopian clay incense burner (Meketera) hand-formed and fired. The perforated lid allows fragrant smoke from frankincense or myrrh to waft freely. Used in homes and churches. Height: 12 cm. Includes a small pouch of mixed incense.',
-    240.00, 22, 'Pottery',
-    ARRAY['product-images/pottery/meketera-001.jpg'],
-    TRUE, FALSE, 89
-  ),
-
--- ════════════════════════════════════════════════════════════
--- BASKETRY  (Tigist / seller 0032)
--- ════════════════════════════════════════════════════════════
-  (
-    '00000000-0000-0000-0000-000000001031',
-    '00000000-0000-0000-0000-000000000032',
-    '00000000-0000-0000-0000-000000000041',     -- listed by Selam
-    'Large Mesob Dining Basket',
-    'Traditional Ethiopian Mesob — a large, hourglass-shaped woven basket used as a communal dining table for injera and wot. Hand-woven from qocho and bamboo fibers, decorated with bright red and black geometric patterns. Height: 45 cm, top diameter: 55 cm.',
-    650.00, 8, 'Basketry',
-    ARRAY['product-images/basketry/mesob-large-001.jpg','product-images/basketry/mesob-large-002.jpg'],
-    TRUE, TRUE, 356
-  ),
-  (
-    '00000000-0000-0000-0000-000000001032',
-    '00000000-0000-0000-0000-000000000032',
-    NULL,
-    'Colorful Injera Basket (Gena)',
-    'Flat round woven basket (Gena) used to cover injera during serving. Vibrant multicolor patterns woven from natural grass fibers dyed with organic plant dyes. Diameter: 50 cm. Also makes a beautiful wall decoration.',
-    280.00, 35, 'Basketry',
-    ARRAY['product-images/basketry/injera-basket-001.jpg'],
-    TRUE, FALSE, 167
-  ),
-  (
-    '00000000-0000-0000-0000-000000001033',
-    '00000000-0000-0000-0000-000000000032',
-    NULL,
-    'Wall Hanging Woven Basket',
-    'Decorative flat wall basket woven in a sunburst pattern with natural brown, gold, and green plant fibers. Traditional Harari style. Three small hanging loops at the back. Diameter: 38 cm. Perfect as a living room wall art piece.',
-    420.00, 18, 'Basketry',
-    ARRAY['product-images/basketry/wall-basket-001.jpg','product-images/basketry/wall-basket-002.jpg'],
+    'Woven Injera Basket',
+    'Traditional flat round woven basket (Gena) used to cover injera during serving. Vibrant multicolor patterns woven from natural grass fibers dyed with organic plant dyes. Diameter: 50 cm. Also makes a beautiful wall decoration.',
+    420.00, 50, 'Woven Baskets',
+    ARRAY['https://images.unsplash.com/photo-1606722590583-6951b5ea92ad?w=800&q=80',
+          'https://images.unsplash.com/photo-1590736969955-71cc94901144?w=800&q=80'],
     TRUE, FALSE, 203
   ),
-  (
-    '00000000-0000-0000-0000-000000001034',
-    '00000000-0000-0000-0000-000000000032',
-    NULL,
-    'Small Storage Basket Set (3 pieces)',
-    'Set of 3 lidded storage baskets in graduating sizes — ideal for organizing jewelry, cosmetics, or small accessories. Woven from dried grass with simple geometric patterns. Sizes: 8 cm, 12 cm, and 16 cm diameter. Lids fit snugly.',
-    360.00, 24, 'Basketry',
-    ARRAY['product-images/basketry/storage-baskets-001.jpg'],
-    TRUE, FALSE, 134
-  ),
-  (
-    '00000000-0000-0000-0000-000000001035',
-    '00000000-0000-0000-0000-000000000032',
-    NULL,
-    'Hand-Woven Serving Tray',
-    'Oval hand-woven serving tray made from water hyacinth and natural grass. Sturdy enough to carry glasses or plates. The tightly woven base is flat and smooth. Dimensions: 40 cm × 28 cm. Natural golden-brown color with a simple border pattern.',
-    190.00, 40, 'Basketry',
-    ARRAY['product-images/basketry/serving-tray-001.jpg'],
-    TRUE, FALSE, 88
-  ),
 
--- ════════════════════════════════════════════════════════════
--- LEATHER GOODS  (Mekdes / seller 0033)
--- ════════════════════════════════════════════════════════════
+-- ====================================================
+-- TRADITIONAL DRESS - MEN  (Fatima / seller 0031)
+-- ====================================================
   (
-    '00000000-0000-0000-0000-000000001041',
-    '00000000-0000-0000-0000-000000000033',
-    '00000000-0000-0000-0000-000000000042',     -- listed by Beza
-    'Handmade Full-Grain Leather Handbag',
-    'Premium handmade tote bag crafted from full-grain Ethiopian cowhide, hand-stitched with waxed thread. Features two interior pockets, a magnetic snap closure, and adjustable shoulder strap. Hand-burned artisan mark on the base. Dimensions: 35 cm × 28 cm × 12 cm.',
-    1800.00, 5, 'Leather Goods',
-    ARRAY['product-images/leather/handbag-brown-001.jpg','product-images/leather/handbag-brown-002.jpg'],
-    TRUE, TRUE, 634
-  ),
-  (
-    '00000000-0000-0000-0000-000000001042',
-    '00000000-0000-0000-0000-000000000033',
-    NULL,
-    'Traditional Hand-Stitched Leather Belt',
-    'Full-grain vegetable-tanned leather belt hand-stitched with traditional Ethiopian decorative stitching along the edges. Width: 3.5 cm. Available in lengths 90 cm, 100 cm, 110 cm. Includes a solid brass buckle. Natural dark brown color that ages beautifully.',
-    480.00, 20, 'Leather Goods',
-    ARRAY['product-images/leather/belt-001.jpg'],
-    TRUE, FALSE, 178
-  ),
-  (
-    '00000000-0000-0000-0000-000000001043',
-    '00000000-0000-0000-0000-000000000033',
-    '00000000-0000-0000-0000-000000000042',     -- listed by Beza
-    'Handmade Leather Sandals (Women)',
-    'Comfortable women''s sandals hand-crafted from thick natural cattle leather. The sole is triple-layered for durability. Adjustable ankle strap with burnished copper buckle. Available in sizes 36–41. Slight embossing on the strap with a traditional Ethiopian pattern.',
-    920.00, 15, 'Leather Goods',
-    ARRAY['product-images/leather/sandals-001.jpg','product-images/leather/sandals-002.jpg'],
-    TRUE, TRUE, 445
-  ),
-  (
-    '00000000-0000-0000-0000-000000001044',
-    '00000000-0000-0000-0000-000000000033',
-    NULL,
-    'Hand-Stitched Leather Wallet',
-    'Slim bifold wallet hand-stitched from genuine Ethiopian leather. Holds 6–8 cards, has 2 cash compartments, and a coin pocket. Hand-burned geometric pattern on the cover. Dimensions: 11 cm × 9.5 cm (folded). Available in brown and black.',
-    650.00, 22, 'Leather Goods',
-    ARRAY['product-images/leather/wallet-001.jpg'],
-    TRUE, FALSE, 267
-  ),
-  (
-    '00000000-0000-0000-0000-000000001045',
-    '00000000-0000-0000-0000-000000000033',
-    NULL,
-    'Leather Document Portfolio',
-    'Professional A4 document portfolio crafted from full-grain Ethiopian cowhide. Zippered closure, inside features 4 document sleeves, a notepad pocket, and 6 business card slots. Hand-burnished edges. A sophisticated everyday carry for professionals.',
-    1100.00, 8, 'Leather Goods',
-    ARRAY['product-images/leather/portfolio-001.jpg','product-images/leather/portfolio-002.jpg'],
-    TRUE, FALSE, 190
-  ),
-
--- ════════════════════════════════════════════════════════════
--- ART & PAINTINGS  (Mekdes / seller 0033)
--- ════════════════════════════════════════════════════════════
-  (
-    '00000000-0000-0000-0000-000000001051',
-    '00000000-0000-0000-0000-000000000033',
-    '00000000-0000-0000-0000-000000000042',     -- listed by Beza
-    'Traditional Painting — St. George & the Dragon',
-    'Original hand-painted traditional Ethiopian painting on cotton canvas depicting St. George (Kidus Giorgis) slaying the dragon. Painted using mineral- and plant-based pigments in the classic Gondar school style. Canvas size: 50 cm × 70 cm. Unframed (framing available on request).',
-    2500.00, 3, 'Art & Paintings',
-    ARRAY['product-images/art/st-george-001.jpg','product-images/art/st-george-002.jpg'],
-    TRUE, TRUE, 789
-  ),
-  (
-    '00000000-0000-0000-0000-000000001052',
-    '00000000-0000-0000-0000-000000000033',
-    NULL,
-    'Coffee Ceremony Scene — Original Painting',
-    'Large original oil painting on canvas depicting a traditional Ethiopian coffee ceremony — three women in white Habesha robes around a clay jebena with incense rising. Painted in warm, earthy tones. Canvas: 60 cm × 80 cm. Ready to hang (wood-stretcher framed).',
-    3200.00, 2, 'Art & Paintings',
-    ARRAY['product-images/art/coffee-ceremony-001.jpg','product-images/art/coffee-ceremony-002.jpg'],
-    TRUE, TRUE, 902
-  ),
-  (
-    '00000000-0000-0000-0000-000000001053',
-    '00000000-0000-0000-0000-000000000033',
-    '00000000-0000-0000-0000-000000000042',     -- listed by Beza
-    'Abstract Addis Abeba Cityscape',
-    'Contemporary abstract painting capturing the energy of Addis Ababa — LED-lit towers, injera vendors, Orthodox churches, and modern high-rises merging in vivid color. Acrylic on canvas. 50 cm × 50 cm. Signed by the artist.',
-    1800.00, 4, 'Art & Paintings',
-    ARRAY['product-images/art/addis-cityscape-001.jpg'],
-    TRUE, FALSE, 345
-  ),
-  (
-    '00000000-0000-0000-0000-000000001054',
-    '00000000-0000-0000-0000-000000000033',
-    NULL,
-    'Ethiopian Icon Miniatures Set (4 pieces)',
-    'Set of 4 small traditional Ethiopian icon paintings on wood panels (15 cm × 10 cm each). Subjects: Virgin Mary (Kidane Mehret), St. Michael, St. Gabriel, and the Holy Family. Gold leaf accents. Ideal for a home altar or as a gift.',
-    1400.00, 6, 'Art & Paintings',
-    ARRAY['product-images/art/icons-set-001.jpg','product-images/art/icons-set-002.jpg'],
-    TRUE, FALSE, 421
-  ),
-  (
-    '00000000-0000-0000-0000-000000001055',
-    '00000000-0000-0000-0000-000000000033',
-    NULL,
-    'Merkato Market Scene — Original Painting',
-    'Vivid acrylic painting capturing the bustle of Addis Merkato — colorful fabric stalls, women carrying grain, and the iconic blue minibuses. Canvas: 70 cm × 50 cm. Signed by the artist. Unframed.',
-    2100.00, 3, 'Art & Paintings',
-    ARRAY['product-images/art/merkato-001.jpg'],
-    TRUE, FALSE, 278
-  ),
-
--- ════════════════════════════════════════════════════════════
--- HOME DECOR  (Hana / seller 0034)
--- ════════════════════════════════════════════════════════════
-  (
-    '00000000-0000-0000-0000-000000001061',
-    '00000000-0000-0000-0000-000000000034',
-    '00000000-0000-0000-0000-000000000042',     -- listed by Beza
-    'Hand-Woven Wool Wall Tapestry',
-    'Large hand-woven wall tapestry featuring a traditional Ethiopian landscape — acacia trees, mountains, and geometric tribal patterns. Made from natural wool and cotton on a wooden dowel rod. Dimensions: 80 cm × 120 cm. Ready to hang.',
-    950.00, 6, 'Home Decor',
-    ARRAY['product-images/home/tapestry-001.jpg','product-images/home/tapestry-002.jpg'],
-    TRUE, TRUE, 308
-  ),
-  (
-    '00000000-0000-0000-0000-000000001062',
-    '00000000-0000-0000-0000-000000000034',
-    NULL,
-    'Hand-Embroidered Throw Pillow Covers (Pair)',
-    'Pair of decorative cotton pillow covers hand-embroidered with colorful Ethiopian cross and floral motifs. Size: 45 cm × 45 cm each. Envelope closure (no zipper). Inserts not included. Machine-washable. Available in white with red/green embroidery or blue with gold embroidery.',
-    680.00, 18, 'Home Decor',
-    ARRAY['product-images/home/pillow-covers-001.jpg'],
-    TRUE, FALSE, 197
-  ),
-  (
-    '00000000-0000-0000-0000-000000001063',
-    '00000000-0000-0000-0000-000000000034',
-    NULL,
-    'Hand-Carved Olive Wood Candle Holder Set',
-    'Set of 3 hand-carved candle holders made from Ethiopian olive wood (Wanza). Heights: 10 cm, 15 cm, and 20 cm. Each features carved geometric patterns around the base. Finished with beeswax polish. Suitable for pillar candles.',
-    420.00, 15, 'Home Decor',
-    ARRAY['product-images/home/candle-holder-set-001.jpg','product-images/home/candle-holder-set-002.jpg'],
-    TRUE, FALSE, 143
-  ),
-  (
-    '00000000-0000-0000-0000-000000001064',
-    '00000000-0000-0000-0000-000000000034',
-    '00000000-0000-0000-0000-000000000042',     -- listed by Beza
-    'Batik Cotton Tablecloth',
-    'Large handmade batik tablecloth in earthy tones — rust, ochre, and ivory. Traditional wax-resist dyeing technique. Size: 140 cm × 220 cm, seats 6–8 people. Machine washable. Each piece is unique due to the handmade process.',
-    550.00, 12, 'Home Decor',
-    ARRAY['product-images/home/batik-tablecloth-001.jpg'],
-    TRUE, FALSE, 89
-  ),
-  (
-    '00000000-0000-0000-0000-000000001065',
-    '00000000-0000-0000-0000-000000000034',
-    NULL,
-    'Natural Cotton Macrame Wall Hanging',
-    'Bohemian-style macrame wall hanging hand-knotted from natural cotton rope dyed with organic plant dyes. Features fringe, wooden beads, and a driftwood hanging rod. Dimensions: 50 cm wide × 90 cm long. Perfect above a bed or sofa.',
-    380.00, 14, 'Home Decor',
-    ARRAY['product-images/home/macrame-001.jpg'],
-    TRUE, FALSE, 154
-  ),
-
--- ════════════════════════════════════════════════════════════
--- FOOD & SPICES  (Hana / seller 0034)
--- ════════════════════════════════════════════════════════════
-  (
-    '00000000-0000-0000-0000-000000001071',
-    '00000000-0000-0000-0000-000000000034',
-    '00000000-0000-0000-0000-000000000042',     -- listed by Beza
-    'Organic Berbere Spice Blend (500 g)',
-    'Premium hand-ground Berbere spice mix — the cornerstone of Ethiopian cuisine. Made from 17+ fresh spices including red chili peppers, fenugreek, coriander, black pepper, korarima (Ethiopian cardamom), and rue. Stone-ground in small batches for maximum aroma. No preservatives. 500 g resealable bag.',
-    180.00, 50, 'Food & Spices',
-    ARRAY['product-images/food/berbere-001.jpg'],
-    TRUE, TRUE, 687
-  ),
-  (
-    '00000000-0000-0000-0000-000000001072',
-    '00000000-0000-0000-0000-000000000034',
-    NULL,
-    'Mitmita Hot Spice Blend (200 g)',
-    'Fiery Ethiopian Mitmita — a bright orange-red spice blend with intense heat from bird''s eye chilies combined with cardamom, cloves, and cinnamon. Used to season kitfo and raw meat dishes. Authentic recipe from Dire Dawa. 200 g resealable pouch.',
-    120.00, 60, 'Food & Spices',
-    ARRAY['product-images/food/mitmita-001.jpg'],
-    TRUE, FALSE, 312
-  ),
-  (
-    '00000000-0000-0000-0000-000000001073',
-    '00000000-0000-0000-0000-000000000034',
-    NULL,
-    'Wild Ethiopian Forest Honey (1 kg)',
-    'Pure, unprocessed wild honey collected from beehives in the Harenna forest of southern Ethiopia. Rich dark amber color with complex floral and mildly smoky flavor. Cold-extracted, never heated — retains all natural enzymes and antioxidants. 1 kg glass jar with wax seal.',
-    650.00, 30, 'Food & Spices',
-    ARRAY['product-images/food/honey-001.jpg','product-images/food/honey-002.jpg'],
-    TRUE, TRUE, 543
-  ),
-  (
-    '00000000-0000-0000-0000-000000001074',
-    '00000000-0000-0000-0000-000000000034',
-    '00000000-0000-0000-0000-000000000042',     -- listed by Beza
-    'Yirgacheffe Single-Origin Coffee (500 g)',
-    'Premium Grade 1 washed Yirgacheffe coffee beans from small-scale women farmers in the Gedeo Zone. Flavor notes: jasmine, bergamot, lemon zest, dark chocolate. Medium roast. 500 g heat-sealed bag with one-way degassing valve. Whole bean or ground on request.',
-    480.00, 40, 'Food & Spices',
-    ARRAY['product-images/food/yirgacheffe-coffee-001.jpg','product-images/food/yirgacheffe-coffee-002.jpg'],
-    TRUE, TRUE, 921
-  ),
-  (
-    '00000000-0000-0000-0000-000000001075',
-    '00000000-0000-0000-0000-000000000034',
-    NULL,
-    'Niter Kibbeh — Spiced Clarified Butter (400 g)',
-    'Authentic Ethiopian Niter Kibbeh — slow-simmered clarified butter infused with over 10 spices: onion, garlic, ginger, turmeric, fenugreek, coriander, korarima, and more. The foundation of almost all Ethiopian stews. Made in small batches. 400 g sealed jar. Refrigerate after opening.',
-    220.00, 35, 'Food & Spices',
-    ARRAY['product-images/food/niter-kibbeh-001.jpg'],
-    TRUE, FALSE, 298
+    '00000000-0000-0000-0000-000000001008',
+    '00000000-0000-0000-0000-000000000031',
+    '00000000-0000-0000-0000-000000000041',
+    'Traditional Men''s Kuta Dress',
+    'Complete traditional Ethiopian men''s outfit featuring a hand-embroidered white cotton kuta shirt and matching trousers with gold Tibeb border trim. Perfect for weddings, holidays, and cultural ceremonies. Available in sizes M, L, XL.',
+    1800.00, 12, 'Traditional Dress - Men',
+    ARRAY['https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&q=80'],
+    TRUE, FALSE, 156
   )
 
 ON CONFLICT (id) DO NOTHING;
 
 
 -- ============================================================
--- SECTION 7 — SAMPLE ORDERS (5 orders)
+-- SECTION 7 -- SAMPLE ORDERS (2 orders)
 -- ============================================================
 
 INSERT INTO public.orders (
@@ -819,63 +506,27 @@ INSERT INTO public.orders (
   status, delivery_address, delivery_notes
 )
 VALUES
-  -- Order 1: Amira buys the Gabi through Selam (delivered)
+  -- Order 1: Amira buys 1 Gabi Blanket through Selam (delivered)
   (
     '00000000-0000-0000-0000-000000002001',
     '00000000-0000-0000-0000-000000000002',  -- Amira
     '00000000-0000-0000-0000-000000000031',  -- Fatima
-    '00000000-0000-0000-0000-000000001001',  -- Gabi
+    '00000000-0000-0000-0000-000000001001',  -- Gabi Blanket
     '00000000-0000-0000-0000-000000000041',  -- Selam
-    1, 850.00, 850.00,
+    1, 1200.00, 1200.00,
     'delivered',
     'Bole, Addis Ababa, near Edna Mall, House No. 4567',
     'Please call before delivery'
   ),
-  -- Order 2: Kofi buys 2 Jebenas through Selam (delivered)
+  -- Order 2: Kofi buys 2 Crochet Table Runners directly (delivered)
   (
     '00000000-0000-0000-0000-000000002002',
     '00000000-0000-0000-0000-000000000003',  -- Kofi
     '00000000-0000-0000-0000-000000000032',  -- Tigist
-    '00000000-0000-0000-0000-000000001021',  -- Jebena
-    '00000000-0000-0000-0000-000000000041',  -- Selam
+    '00000000-0000-0000-0000-000000001004',  -- Crochet Table Runner
+    NULL,
     2, 380.00, 760.00,
     'delivered',
-    'Kazanchis, Addis Ababa, Apartment Block C, Floor 3',
-    NULL
-  ),
-  -- Order 3: Liya buys the Leather Handbag through Beza (confirmed)
-  (
-    '00000000-0000-0000-0000-000000002003',
-    '00000000-0000-0000-0000-000000000004',  -- Liya
-    '00000000-0000-0000-0000-000000000033',  -- Mekdes
-    '00000000-0000-0000-0000-000000001041',  -- Handbag
-    '00000000-0000-0000-0000-000000000042',  -- Beza
-    1, 1800.00, 1800.00,
-    'confirmed',
-    'Piassa, Addis Ababa, Near National Theatre, Red Gate',
-    'Knock on the red gate'
-  ),
-  -- Order 4: Amira buys 3 bags of Berbere through Beza (pending)
-  (
-    '00000000-0000-0000-0000-000000002004',
-    '00000000-0000-0000-0000-000000000002',  -- Amira
-    '00000000-0000-0000-0000-000000000034',  -- Hana
-    '00000000-0000-0000-0000-000000001071',  -- Berbere
-    '00000000-0000-0000-0000-000000000042',  -- Beza
-    3, 180.00, 540.00,
-    'pending',
-    'Bole, Addis Ababa, near Edna Mall, House No. 4567',
-    NULL
-  ),
-  -- Order 5: Kofi buys Coptic Cross Necklace directly (shipped)
-  (
-    '00000000-0000-0000-0000-000000002005',
-    '00000000-0000-0000-0000-000000000003',  -- Kofi
-    '00000000-0000-0000-0000-000000000031',  -- Fatima
-    '00000000-0000-0000-0000-000000001011',  -- Necklace
-    NULL,                                    -- direct (no agent)
-    1, 1500.00, 1500.00,
-    'shipped',
     'Kazanchis, Addis Ababa, Apartment Block C, Floor 3',
     NULL
   )
@@ -883,7 +534,7 @@ ON CONFLICT (id) DO NOTHING;
 
 
 -- ============================================================
--- SECTION 8 — PRODUCT REVIEWS (7 reviews)
+-- SECTION 8 -- PRODUCT REVIEWS (2 reviews)
 -- is_verified_purchase = TRUE only when linked to a real order
 -- ============================================================
 
@@ -892,127 +543,99 @@ INSERT INTO public.product_reviews (
   rating, review_text, is_verified_purchase
 )
 VALUES
-  -- Amira reviews the Gabi (verified purchase — order 2001)
+  -- Amira reviews the Gabi Blanket (verified purchase -- order 2001)
   (
     '00000000-0000-0000-0000-000000003001',
-    '00000000-0000-0000-0000-000000001001',  -- Gabi
+    '00000000-0000-0000-0000-000000001001',  -- Gabi Blanket
     '00000000-0000-0000-0000-000000000002',  -- Amira
     '00000000-0000-0000-0000-000000002001',
     5,
-    'Absolutely beautiful quality! The weave is tight and the cotton is very soft. I use it as a sofa throw and get compliments every time anyone visits. Shipping was fast and packed carefully. Will order again.',
+    'Absolutely beautiful quality! The weave is tight and the cotton is very soft. I use it as a sofa throw and get compliments every time. Shipping was fast and packed carefully. Will order again.',
     TRUE
   ),
-  -- Kofi reviews the Jebena (verified purchase — order 2002)
+  -- Kofi reviews the Crochet Table Runner (verified purchase -- order 2002)
   (
     '00000000-0000-0000-0000-000000003002',
-    '00000000-0000-0000-0000-000000001021',  -- Jebena
+    '00000000-0000-0000-0000-000000001004',  -- Crochet Table Runner
     '00000000-0000-0000-0000-000000000003',  -- Kofi
     '00000000-0000-0000-0000-000000002002',
     5,
-    'Perfect traditional jebena. Makes the best coffee. I bought 2 and gave one as a gift — my family was thrilled. Tigist packed them very well with bubble wrap and they arrived safe. Highly recommend!',
+    'Lovely handmade table runner! The crochet work is very fine and the colors are vibrant. I bought 2 and gave one as a gift -- my family was thrilled. Packed well and arrived safely. Highly recommend!',
     TRUE
-  ),
-  -- Liya reviews Berbere (browsing — no order)
-  (
-    '00000000-0000-0000-0000-000000003003',
-    '00000000-0000-0000-0000-000000001071',  -- Berbere
-    '00000000-0000-0000-0000-000000000004',  -- Liya
-    NULL,
-    4,
-    'Good spice blend, authentic taste. The aroma when you open the bag is incredible. Slightly less hot than I prefer but perfect for guests. Would buy again.',
-    FALSE
-  ),
-  -- Amira reviews the Coptic Cross Necklace (browsing)
-  (
-    '00000000-0000-0000-0000-000000003004',
-    '00000000-0000-0000-0000-000000001011',  -- Necklace
-    '00000000-0000-0000-0000-000000000002',  -- Amira
-    NULL,
-    5,
-    'Stunning craftsmanship. I wore it to a wedding and many people asked where I got it. The silver is solid and heavy — not cheap plated metal. Worth every birr.',
-    FALSE
-  ),
-  -- Kofi reviews the Leather Handbag (browsing)
-  (
-    '00000000-0000-0000-0000-000000003005',
-    '00000000-0000-0000-0000-000000001041',  -- Handbag
-    '00000000-0000-0000-0000-000000000003',  -- Kofi
-    NULL,
-    4,
-    'Bought this for my wife as a birthday gift. She loves it! The leather is thick and high quality. The stitching is very neat. Only reason not 5 stars is that it came slightly smaller than I imagined. Still great.',
-    FALSE
-  ),
-  -- Liya reviews Yirgacheffe Coffee (browsing)
-  (
-    '00000000-0000-0000-0000-000000003006',
-    '00000000-0000-0000-0000-000000001074',  -- Yirgacheffe coffee
-    '00000000-0000-0000-0000-000000000004',  -- Liya
-    NULL,
-    5,
-    'Life-changing coffee. I usually drink imported brands but this Yirgacheffe is on another level. The jasmine floral notes are real — you can actually smell them in the dry grounds. Freshly roasted too. I ordered 3 bags.',
-    FALSE
-  ),
-  -- Amira reviews the Wild Honey (browsing)
-  (
-    '00000000-0000-0000-0000-000000003007',
-    '00000000-0000-0000-0000-000000001073',  -- Honey
-    '00000000-0000-0000-0000-000000000002',  -- Amira
-    NULL,
-    5,
-    'Dark forest honey with a smoky edge — unlike anything from a supermarket. Solid at room temperature (no added sugar — a great sign). Perfect on injera or mixed into tej. Highly recommended.',
-    FALSE
   )
 ON CONFLICT (id) DO NOTHING;
 
 
 -- ============================================================
--- SECTION 9 — FAVORITES
+-- SECTION 9 -- FAVORITES
 -- ============================================================
 
 INSERT INTO public.favorites (user_id, product_id)
 VALUES
-  -- Amira saves: Gabi, Necklace, St-George painting, Honey
+  -- Amira saves: Gabi Blanket, Silver Necklace, Habesha Kemis
   ('00000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000001001'),
-  ('00000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000001011'),
-  ('00000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000001051'),
-  ('00000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000001073'),
+  ('00000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000001002'),
+  ('00000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000001003'),
 
-  -- Kofi saves: Jebena, Handbag, Yirgacheffe Coffee
-  ('00000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000001021'),
-  ('00000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000001041'),
-  ('00000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000001074'),
+  -- Kofi saves: Crochet Table Runner, Coffee Pot Set, Injera Basket
+  ('00000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000001004'),
+  ('00000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000001005'),
+  ('00000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000001007'),
 
-  -- Liya saves: Habesha Kemis, Coffee Ceremony painting, Berbere
-  ('00000000-0000-0000-0000-000000000004', '00000000-0000-0000-0000-000000001002'),
-  ('00000000-0000-0000-0000-000000000004', '00000000-0000-0000-0000-000000001052'),
-  ('00000000-0000-0000-0000-000000000004', '00000000-0000-0000-0000-000000001071')
+  -- Liya saves: Habesha Kemis, Netela Gabi, Kuta Dress
+  ('00000000-0000-0000-0000-000000000004', '00000000-0000-0000-0000-000000001003'),
+  ('00000000-0000-0000-0000-000000000004', '00000000-0000-0000-0000-000000001006'),
+  ('00000000-0000-0000-0000-000000000004', '00000000-0000-0000-0000-000000001008')
 ON CONFLICT (user_id, product_id) DO NOTHING;
+
+
+-- ============================================================
+-- SECTION 10 -- PAYMENTS
+-- ============================================================
+
+INSERT INTO public.payments (
+  id, order_id, buyer_id,
+  payment_method, amount, currency,
+  transaction_id, status, paid_at
+)
+VALUES
+  (
+    '00000000-0000-0000-0000-000000004001',
+    '00000000-0000-0000-0000-000000002001',  -- Order: Amira Gabi Blanket
+    '00000000-0000-0000-0000-000000000002',  -- Amira
+    'telebirr', 1200.00, 'ETB',
+    'TXN-2001-GABI', 'success', now()
+  ),
+  (
+    '00000000-0000-0000-0000-000000004002',
+    '00000000-0000-0000-0000-000000002002',  -- Order: Kofi Crochet Runners
+    '00000000-0000-0000-0000-000000000003',  -- Kofi
+    'mpesa', 760.00, 'ETB',
+    'TXN-2002-CROCHET', 'success', now()
+  )
+ON CONFLICT (id) DO NOTHING;
 
 
 -- ============================================================
 -- SEED COMPLETE
 -- ============================================================
 -- Summary of seeded records:
---   auth.users   → 10 rows  (1 admin · 3 buyers · 4 sellers · 2 agents)
---   public.users → 10 rows
---   sellers      →  4 rows  (3 approved · 1 pending)
---   agents       →  2 rows  (both approved)
---   agent_sellers→  4 rows
---   products     → 40 rows  (8 categories × 5 products)
---   orders       →  5 rows
---   reviews      →  7 rows
---   favorites    → 10 rows
+--   auth.users   -> 10 rows  (1 admin . 3 buyers . 4 sellers . 2 agents)
+--   public.users -> 10 rows
+--   sellers      ->  4 rows  (3 approved . 1 pending)
+--   agents       ->  2 rows  (both approved)
+--   agent_sellers->  4 rows
+--   products     ->  8 rows  (Ethiopian crafts across 6 categories)
+--   orders       ->  2 rows  (both delivered)
+--   reviews      ->  2 rows  (both verified purchases)
+--   favorites    ->  9 rows
+--   payments     ->  2 rows  (both successful)
 --
 -- Login credentials (all accounts):
 --   Password: Seed@Yesua2024!
 --
--- Featured products by category:
---   Textiles      : Gabi (1001), Habesha Kemis (1002)
---   Jewelry       : Coptic Cross Necklace (1011), Silver Bracelet (1015)
---   Pottery       : Jebena (1021), Hand-Painted Vase (1022)
---   Basketry      : Mesob Dining Basket (1031)
---   Leather Goods : Handbag (1041), Sandals (1043)
---   Art           : St. George Painting (1051), Coffee Ceremony (1052)
---   Home Decor    : Wall Tapestry (1061)
---   Food & Spices : Berbere (1071), Wild Honey (1073), Coffee (1074)
+-- Featured products:
+--   Gabi                     : Handwoven Gabi Blanket (1001)
+--   Handmade Jewelry         : Ethiopian Silver Necklace (1002)
+--   Traditional Dress-Women  : Traditional Habesha Kemis (1003)
 -- ============================================================

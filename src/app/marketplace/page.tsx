@@ -765,12 +765,11 @@ export default function MarketplacePage() {
       <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-stone-100 shadow-sm">
         <div className="max-w-7xl mx-auto px-6 py-3 flex items-center gap-4">
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <div className="w-8 h-8 bg-[#5f230c] rounded-full flex items-center justify-center">
-              <span className="text-white text-xs font-bold">YA</span>
-            </div>
-            <span className="font-bold text-[#5f230c] text-sm hidden sm:block">
-              YESUA
-            </span>
+            <img 
+              src="/images/logo.svg" 
+              alt="YESUA Logo" 
+              className="h-14 w-auto object-contain" 
+            />
           </Link>
           {/* Search */}
           <div className="relative flex-1 max-w-xl">
@@ -1092,4 +1091,3 @@ export default function MarketplacePage() {
     </div>
   );
 }
-

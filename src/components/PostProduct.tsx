@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, ChangeEvent } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Sparkles, Coins } from "lucide-react";
 
 const PostProduct = () => {
   // Merged Initial State
@@ -20,6 +20,20 @@ const PostProduct = () => {
   const [images, setImages] = useState<File[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // AI Integration: Listen for generated data from AI Panel
+  React.useEffect(() => {
+    const handleAIFeedback = (e: any) => {
+      const { type, value } = e.detail;
+      if (type === 'description') {
+        setFormData(prev => ({ ...prev, description: value }));
+      } else if (type === 'price') {
+        setFormData(prev => ({ ...prev, price: value.toString() }));
+      }
+    };
+    window.addEventListener('yesua-ai-feedback', handleAIFeedback);
+    return () => window.removeEventListener('yesua-ai-feedback', handleAIFeedback);
+  }, []);
 
   // Handler for text inputs, textareas, and selects
   const handleChange = (
@@ -145,10 +159,16 @@ const PostProduct = () => {
                   <option value="Crochet">Crochet</option>
                   <option value="Gabi">Gabi</option>
                   <option value="Handmade Jewelry">Handmade Jewelry</option>
-                  <option value="Traditional Dress - Women">Traditional Dress - Women</option>
-                  <option value="Traditional Dress - Men">Traditional Dress - Men</option>
+                  <option value="Traditional Dress - Women">
+                    Traditional Dress - Women
+                  </option>
+                  <option value="Traditional Dress - Men">
+                    Traditional Dress - Men
+                  </option>
                   <option value="Handmade Bags">Handmade Bags</option>
-                  <option value="Ethiopian Coffee Sets">Ethiopian Coffee Sets</option>
+                  <option value="Ethiopian Coffee Sets">
+                    Ethiopian Coffee Sets
+                  </option>
                   <option value="Woven Baskets">Woven Baskets</option>
                 </select>
                 <ChevronDown className="absolute right-3 top-3.5 text-gray-400 w-5 h-5 pointer-events-none" />
@@ -156,9 +176,20 @@ const PostProduct = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-[#2D333D] mb-2">
-                Product Description
-              </label>
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-sm font-semibold text-[#2D333D]">
+                  Product Description
+                </label>
+                <button
+                  onClick={() => window.dispatchEvent(new CustomEvent('open-yesua-ai', { 
+                    detail: { tab: 'chat', payload: { type: 'product_description', name: formData.title } } 
+                  }))}
+                  className="flex items-center gap-1.5 text-xs font-black text-blue-600 hover:text-blue-700 bg-blue-50 px-3 py-1.5 rounded-lg transition-all"
+                >
+                  <Sparkles size={12} />
+                  Generate with AI
+                </button>
+              </div>
               <textarea
                 name="description"
                 rows={4}
@@ -200,9 +231,20 @@ const PostProduct = () => {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#2D333D] mb-2">
-                  Price (ETB)
-                </label>
+                <div className="flex items-center justify-between mb-2">
+                  <label className="block text-xs font-semibold text-[#2D333D]">
+                    Price (ETB)
+                  </label>
+                  <button
+                    onClick={() => window.dispatchEvent(new CustomEvent('open-yesua-ai', { 
+                      detail: { tab: 'price', payload: { type: formData.category } } 
+                    }))}
+                    className="flex items-center gap-1 text-[10px] font-black text-green-600 hover:text-green-700 bg-green-50 px-2 py-1 rounded-lg transition-all"
+                  >
+                    <Coins size={10} />
+                    Estimate Price
+                  </button>
+                </div>
                 <div className="relative">
                   <input
                     type="text"

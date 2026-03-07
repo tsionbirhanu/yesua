@@ -1,7 +1,16 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Scissors, Layers, Gem, Shirt, User, ShoppingBag, Coffee, Package } from "lucide-react";
+import {
+  Scissors,
+  Layers,
+  Gem,
+  Shirt,
+  User,
+  ShoppingBag,
+  Coffee,
+  Package,
+} from "lucide-react";
 
 const CATEGORIES = [
   {

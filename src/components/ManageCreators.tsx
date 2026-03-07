@@ -150,15 +150,13 @@ const ManageCreators = () => {
         
         {/* EXACT LOGO FROM SCREENSHOT */}
         <div className="flex flex-col items-center w-fit mb-10 ml-2">
-          <div className="w-10 h-10 mb-1">
-             <img 
-               src="https://raw.githubusercontent.com/Lucide-Icons/lucide/main/icons/layers.svg" 
-               className="w-full h-full text-[#D4A017]" 
-               alt="Logo Icon" 
-               style={{ filter: 'invert(68%) sepia(58%) saturate(452%) hue-rotate(11deg) brightness(92%) contrast(89%)' }}
-             />
-          </div>
-          <span className="text-[#2D333D] font-serif font-bold text-[13px] tracking-tighter">የሷ</span>
+          <Link href="/">
+            <img 
+              src="/images/logo.svg" 
+              alt="YESUA Logo" 
+              className="h-16 w-auto object-contain" 
+            />
+          </Link>
         </div>
 
         <nav className="space-y-2">

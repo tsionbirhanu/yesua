@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Store,
   Menu,
   X,
   ChevronDown,
@@ -76,12 +75,11 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* ── Logo ── */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <div className="h-9 w-9 bg-[#5f230c] rounded-xl flex items-center justify-center shadow-sm">
-              <Store size={18} className="text-amber-400" />
-            </div>
-            <span className="text-xl font-extrabold text-[#5f230c] tracking-tight">
-              YESUA
-            </span>
+            <img 
+              src="/images/logo.svg" 
+              alt="YESUA Logo" 
+              className="h-14 w-auto object-contain" 
+            />
           </Link>
 
           {/* ── Center nav (desktop) ── */}

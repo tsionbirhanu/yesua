@@ -38,6 +38,7 @@ const Login = () => {
         access_token: data.data.access_token,
         refresh_token: data.data.refresh_token,
       }));
+      localStorage.setItem("access_token", data.data.access_token);
       const role: string = data.data.user.role;
       const redirectMap: Record<string, string> = {
         buyer: "/dashboard/buyer",

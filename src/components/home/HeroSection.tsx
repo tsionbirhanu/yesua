@@ -40,7 +40,7 @@ export default function HeroSection() {
   }, []);
 
   useEffect(() => {
-    const interval = setInterval(nextSlide, 7000);
+    const interval = setInterval(nextSlide, 5000);
     return () => clearInterval(interval);
   }, [nextSlide]);
 
@@ -49,12 +49,12 @@ export default function HeroSection() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img 
-          src="/images/hero.svg" 
+          src="/images/hero.jpg" 
           alt="Hero Background" 
           className="w-full h-full object-cover"
         />
         {/* Subtle light overlay to make text pop while keeping the background light */}
-        <div className="absolute inset-0 bg-white/5" />
+        <div className="absolute inset-0 bg-white/10" />
       </div>
 
       {/* Content Container */}

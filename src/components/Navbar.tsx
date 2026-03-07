@@ -7,9 +7,11 @@ const Navbar = () => {
       <div className="flex items-center justify-between bg-white/90 backdrop-blur-sm rounded-full px-5 py-3 shadow-sm">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-[#5D2A12] rounded-full flex items-center justify-center">
-            <span className="text-white text-xs font-bold">YA</span>
-          </div>
+          <img 
+            src="/images/logo.svg" 
+            alt="YESUA Logo" 
+            className="h-20 w-auto object-contain" 
+          />
         </Link>
 
         {/* Nav links */}

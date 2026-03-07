@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Eye, Star, StarHalf } from "lucide-react";
 import type { HomeProduct } from "@/types";
+import { resolveProductImage } from "@/lib/utils/images";
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -30,9 +31,7 @@ function StarRating({ rating }: { rating: number }) {
 }
 
 export default function ProductCard({ product }: { product: HomeProduct }) {
-  const imageUrl =
-    product.images?.[0] ||
-    "https://placehold.co/400x300/f5f0eb/94a3b8?text=No+Image";
+  const imageUrl = resolveProductImage(product.images?.[0]);
 
   return (
     <Link href={`/marketplace/${product.id}`} className="block group">

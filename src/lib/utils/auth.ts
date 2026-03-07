@@ -3,6 +3,9 @@ import { errorResponse } from "./response";
 import type { UserRole } from "@/types";
 import { NextRequest } from "next/server";
 
+/**
+ * Server-side helper to get the authenticated user from the request header.
+ */
 export async function getAuthenticatedUser(req: NextRequest) {
   const authHeader = req.headers.get("authorization");
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -19,6 +22,9 @@ export async function getAuthenticatedUser(req: NextRequest) {
   return { user, error: null };
 }
 
+/**
+ * Server-side helper to require a specific role.
+ */
 export async function requireRole(req: NextRequest, allowedRoles: UserRole[]) {
   const authHeader = req.headers.get("authorization");
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
