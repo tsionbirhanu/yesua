@@ -1,23 +1,30 @@
 "use client";
 
-import React, { useState, ChangeEvent } from 'react';
-import { ChevronDown } from 'lucide-react';
+import React, { useState, ChangeEvent } from "react";
+import { ChevronDown } from "lucide-react";
 
 const PostProduct = () => {
   // Merged Initial State
   const [formData, setFormData] = useState({
     title: "Vintage Inspired Crochet Shawl",
     category: "Crochet & Knitting",
-    description: "This beautiful shawl is handmade using 100% locally sourced cotton yarn. The pattern features intricate floral motifs inspired by traditional Ethiopian craftsmanship.",
+    description:
+      "This beautiful shawl is handmade using 100% locally sourced cotton yarn. The pattern features intricate floral motifs inspired by traditional Ethiopian craftsmanship.",
     price: "0.00",
     stock: "1",
     productionTime: "Ready to ship",
     story: "",
-    deliveryMethods: ["Standard Delivery"] 
+    deliveryMethods: ["Standard Delivery"],
   });
 
+  const [images, setImages] = useState<File[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
   // Handler for text inputs, textareas, and selects
-  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
@@ -30,24 +37,93 @@ const PostProduct = () => {
     setFormData((prev) => {
       const currentMethods = prev.deliveryMethods || [];
       if (currentMethods.includes(method)) {
-        return { ...prev, deliveryMethods: currentMethods.filter(m => m !== method) };
+        return {
+          ...prev,
+          deliveryMethods: currentMethods.filter((m) => m !== method),
+        };
       } else {
         return { ...prev, deliveryMethods: [...currentMethods, method] };
       }
     });
   };
 
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      setImages(Array.from(e.target.files));
+    }
+  };
+
+  const handlePublish = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+
+      // 1. Upload images if any
+      const uploadedUrls: string[] = [];
+      for (const file of images) {
+        const uploadForm = new FormData();
+        uploadForm.append("file", file);
+
+        const uploadRes = await fetch("/api/upload/profile-picture", {
+          method: "POST",
+          body: uploadForm,
+        });
+        const uploadData = await uploadRes.json();
+        if (!uploadRes.ok)
+          throw new Error(uploadData.error || "Failed to upload image.");
+        if (uploadData.data?.url) uploadedUrls.push(uploadData.data.url);
+      }
+
+      // 2. Publish Product
+      const productPayload = {
+        name: formData.title,
+        description: formData.description,
+        price: Number(formData.price),
+        quantity: Number(formData.stock),
+        category: formData.category,
+        images: uploadedUrls,
+      };
+
+      const res = await fetch("/api/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(productPayload),
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to publish product.");
+
+      alert("Product published successfully!");
+      // Reset or redirect here
+    } catch (err: any) {
+      setError(err.message || "Something went wrong.");
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#FDF5E6] flex justify-center py-12 px-4">
       <div className="max-w-3xl w-full">
-        <h1 className="text-4xl font-serif font-bold text-[#2D333D] mb-8 text-center md:text-left">Post a Product</h1>
-        
+        <h1 className="text-4xl font-serif font-bold text-[#2D333D] mb-8 text-center md:text-left">
+          Post a Product
+        </h1>
+
+        {error && (
+          <div className="bg-red-50 text-red-600 p-4 rounded-lg mb-6 shadow-sm border border-red-100">
+            {error}
+          </div>
+        )}
+
         <div className="bg-white rounded-xl shadow-sm p-8 space-y-8">
           {/* Basic Info Section */}
           <div className="space-y-6">
             <div>
-              <label className="block text-sm font-semibold text-[#2D333D] mb-2">Product Title</label>
-              <input 
+              <label className="block text-sm font-semibold text-[#2D333D] mb-2">
+                Product Title
+              </label>
+              <input
                 type="text"
                 name="title"
                 value={formData.title}
@@ -57,14 +133,15 @@ const PostProduct = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-[#2D333D] mb-2">Category</label>
+              <label className="block text-sm font-semibold text-[#2D333D] mb-2">
+                Category
+              </label>
               <div className="relative">
-                <select 
+                <select
                   name="category"
                   value={formData.category}
                   onChange={handleChange}
-                  className="w-full p-3 border border-[#E5E7EB] rounded-lg appearance-none bg-white focus:outline-none"
-                >
+                  className="w-full p-3 border border-[#E5E7EB] rounded-lg appearance-none bg-white focus:outline-none">
                   <option value="Crochet & Knitting">Crochet & Knitting</option>
                   <option value="Leather Goods">Leather Goods</option>
                   <option value="Traditional Wear">Traditional Wear</option>
@@ -74,15 +151,38 @@ const PostProduct = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-[#2D333D] mb-2">Product Description</label>
-              <textarea 
+              <label className="block text-sm font-semibold text-[#2D333D] mb-2">
+                Product Description
+              </label>
+              <textarea
                 name="description"
                 rows={4}
                 value={formData.description}
                 onChange={handleChange}
                 className="w-full p-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#5C2D18] resize-none"
               />
-              <p className="text-xs text-gray-400 mt-2 italic">Pro tip: Mention the specific techniques used in your work.</p>
+              <p className="text-xs text-gray-400 mt-2 italic">
+                Pro tip: Mention the specific techniques used in your work.
+              </p>
+            </div>
+
+            {/* Images Upload Section */}
+            <div>
+              <label className="block text-sm font-semibold text-[#2D333D] mb-2">
+                Product Images
+              </label>
+              <input
+                type="file"
+                multiple
+                accept="image/*"
+                onChange={handleFileChange}
+                className="w-full p-3 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#5C2D18]"
+              />
+              {images.length > 0 && (
+                <p className="text-xs text-gray-500 mt-2">
+                  {images.length} file(s) selected
+                </p>
+              )}
             </div>
           </div>
 
@@ -90,40 +190,49 @@ const PostProduct = () => {
 
           {/* Pricing & Inventory Section */}
           <div className="space-y-6">
-            <h2 className="text-xl font-serif font-bold text-[#2D333D]">Pricing & Inventory</h2>
+            <h2 className="text-xl font-serif font-bold text-[#2D333D]">
+              Pricing & Inventory
+            </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#2D333D] mb-2">Price (ETB)</label>
+                <label className="block text-xs font-semibold text-[#2D333D] mb-2">
+                  Price (ETB)
+                </label>
                 <div className="relative">
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     name="price"
-                    value={formData.price} 
+                    value={formData.price}
                     onChange={handleChange}
-                    className="w-full p-3 border border-[#E5E7EB] rounded-lg" 
+                    className="w-full p-3 border border-[#E5E7EB] rounded-lg"
                   />
-                  <span className="absolute right-3 top-3 text-gray-400 text-sm">ETB</span>
+                  <span className="absolute right-3 top-3 text-gray-400 text-sm">
+                    ETB
+                  </span>
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#2D333D] mb-2">Stock Quantity</label>
-                <input 
-                  type="text" 
+                <label className="block text-xs font-semibold text-[#2D333D] mb-2">
+                  Stock Quantity
+                </label>
+                <input
+                  type="text"
                   name="stock"
-                  value={formData.stock} 
+                  value={formData.stock}
                   onChange={handleChange}
-                  className="w-full p-3 border border-[#E5E7EB] rounded-lg" 
+                  className="w-full p-3 border border-[#E5E7EB] rounded-lg"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#2D333D] mb-2">Production Time</label>
+                <label className="block text-xs font-semibold text-[#2D333D] mb-2">
+                  Production Time
+                </label>
                 <div className="relative">
-                  <select 
+                  <select
                     name="productionTime"
                     value={formData.productionTime}
                     onChange={handleChange}
-                    className="w-full p-3 border border-[#E5E7EB] rounded-lg appearance-none bg-white"
-                  >
+                    className="w-full p-3 border border-[#E5E7EB] rounded-lg appearance-none bg-white">
                     <option value="Ready to ship">Ready to ship</option>
                     <option value="1-3 Days">1-3 Days</option>
                     <option value="1 Week">1 Week</option>
@@ -136,10 +245,14 @@ const PostProduct = () => {
 
           {/* Meet the Maker Section */}
           <div className="space-y-6">
-            <h2 className="text-xl font-serif font-bold text-[#2D333D]">Meet the Maker</h2>
+            <h2 className="text-xl font-serif font-bold text-[#2D333D]">
+              Meet the Maker
+            </h2>
             <div>
-              <label className="block text-xs font-semibold text-[#2D333D] mb-2">The Story behind this product</label>
-              <textarea 
+              <label className="block text-xs font-semibold text-[#2D333D] mb-2">
+                The Story behind this product
+              </label>
+              <textarea
                 name="story"
                 value={formData.story}
                 onChange={handleChange}
@@ -151,24 +264,33 @@ const PostProduct = () => {
 
           {/* Delivery Methods Section */}
           <div className="space-y-4">
-            <label className="block text-sm font-semibold text-[#2D333D]">Delivery Methods</label>
+            <label className="block text-sm font-semibold text-[#2D333D]">
+              Delivery Methods
+            </label>
             <div className="flex flex-wrap gap-4">
-              {["Standard Delivery", "Pickup (Addis Ababa)", "Express Courier"].map((method) => {
-                const isChecked = formData.deliveryMethods?.includes(method) || false;
+              {[
+                "Standard Delivery",
+                "Pickup (Addis Ababa)",
+                "Express Courier",
+              ].map((method) => {
+                const isChecked =
+                  formData.deliveryMethods?.includes(method) || false;
                 return (
-                  <label 
+                  <label
                     key={method}
                     className={`flex items-center px-5 py-4 rounded-2xl border cursor-pointer transition-all ${
-                      isChecked ? "bg-[#FFF8F4] border-[#FBE9E0]" : "bg-white border-[#F3F4F6]"
-                    }`}
-                  >
-                    <input 
-                      type="checkbox" 
+                      isChecked
+                        ? "bg-[#FFF8F4] border-[#FBE9E0]"
+                        : "bg-white border-[#F3F4F6]"
+                    }`}>
+                    <input
+                      type="checkbox"
                       checked={isChecked}
                       onChange={() => handleCheckboxChange(method)}
                       className="w-5 h-5 rounded border-gray-300 accent-[#5C2D18] mr-3"
                     />
-                    <span className={`text-sm font-medium ${isChecked ? "text-[#1F2937]" : "text-gray-600"}`}>
+                    <span
+                      className={`text-sm font-medium ${isChecked ? "text-[#1F2937]" : "text-gray-600"}`}>
                       {method}
                     </span>
                   </label>
@@ -179,14 +301,16 @@ const PostProduct = () => {
 
           {/* Action Buttons */}
           <div className="flex justify-between items-center pt-6">
-            <button className="px-10 py-3 border-2 border-[#5C2D18] text-[#5C2D18] font-bold rounded-xl hover:bg-gray-50 transition-colors">
+            <button
+              disabled={loading}
+              className="px-10 py-3 border-2 border-[#5C2D18] text-[#5C2D18] font-bold rounded-xl hover:bg-gray-50 transition-colors disabled:opacity-50">
               Cancel
             </button>
-            <button 
-              onClick={() => console.log("Final Data:", formData)}
-              className="px-12 py-3 bg-[#5C2D18] text-white font-bold rounded-xl shadow-lg hover:bg-[#4a2413] transition-colors"
-            >
-              Publish
+            <button
+              onClick={handlePublish}
+              disabled={loading}
+              className="px-12 py-3 bg-[#5C2D18] text-white font-bold rounded-xl shadow-lg hover:bg-[#4a2413] transition-colors disabled:opacity-50 flex items-center justify-center">
+              {loading ? "Publishing..." : "Publish"}
             </button>
           </div>
         </div>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import {
   Star,
   Package,
@@ -241,9 +242,52 @@ function StatusBadge({ status }: { status: keyof typeof STATUS_CONFIG }) {
   );
 }
 
+type UserProfile = {
+  id: string;
+  full_name: string;
+  email: string;
+  role: string;
+  profile: {
+    shop_name?: string;
+    bio?: string;
+    location?: string;
+    profile_picture?: string;
+    is_verified?: boolean;
+  } | null;
+};
+
+function getInitials(name: string) {
+  return name.trim().split(/\s+/).map((w) => w[0]).join("").toUpperCase().slice(0, 2) || "?";
+}
+
 export default function SellerDashboardPage() {
+  const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [activeNav, setActiveNav] = useState("Dashboard");
+  const [profile, setProfile] = useState<UserProfile | null>(null);
+
+  useEffect(() => {
+    const token = localStorage.getItem("access_token");
+    if (!token) { router.push("/login"); return; }
+    fetch("/api/auth/me", { headers: { Authorization: `Bearer ${token}` } })
+      .then((r) => r.json())
+      .then((d) => { if (d.data) setProfile(d.data); })
+      .catch(() => {});
+  }, [router]);
+
+  function handleLogout() {
+    localStorage.removeItem("access_token");
+    localStorage.removeItem("user");
+    router.push("/login");
+  }
+
+  const name = profile?.full_name ?? "Seller";
+  const initials = getInitials(name);
+  const shopName = profile?.profile?.shop_name ?? "My Shop";
+  const location = profile?.profile?.location ?? "";
+  const bio = profile?.profile?.bio ?? "";
+  const isVerified = profile?.profile?.is_verified ?? false;
+  const avatar = profile?.profile?.profile_picture ?? "";
 
   return (
     <div className="flex h-screen bg-[#faf7f4] overflow-hidden">

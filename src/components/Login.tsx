@@ -37,7 +37,7 @@ const Login = () => {
         buyer: "/buyer",
         seller: "/seller",
         agent: "/agent",
-        admin: "/",
+        admin: "/admin",
       };
       router.push(redirectMap[role] ?? "/");
     } catch {
