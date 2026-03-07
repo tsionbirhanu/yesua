@@ -1,97 +1,141 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import {
-  Scissors,
-  Layers,
-  Gem,
-  Shirt,
-  User,
-  ShoppingBag,
-  Coffee,
-  Package,
-} from "lucide-react";
+import Link from "next/link";
+import { Plus, User } from "lucide-react";
 
-const CATEGORIES = [
-  {
-    icon: Layers,
-    label: "Crochet",
-    color: "bg-pink-50 text-pink-600 hover:bg-pink-100",
-    ring: "ring-pink-200",
+interface CategoryItem {
+  label: string;
+  artisan: string;
+  priceStart: string;
+  image: string;
+  href: string;
+}
+
+interface CategoryRow {
+  title: string;
+  description: string;
+  main: CategoryItem;
+  matrix: CategoryItem[];
+}
+
+const TEXTILE_CATEGORY: CategoryRow = {
+  title: "Woven Textiles",
+  description: "Hand-loomed heritage fabrics",
+  main: {
+    label: "Traditional Habesha Wear",
+    artisan: "Abebech Tesfaye",
+    priceStart: "2,500",
+    image: "/images/netelaMain.jpg",
+    href: "/marketplace?category=Textiles"
   },
-  {
-    icon: Shirt,
-    label: "Gabi",
-    color: "bg-amber-50 text-amber-600 hover:bg-amber-100",
-    ring: "ring-amber-200",
+  matrix: [
+    { label: "Netela Scarves", artisan: "Mulugeta K.", priceStart: "800", image: "/images/netela.jpg", href: "/marketplace?sub=Scarves" },
+    { label: "Gabi Blankets", artisan: "Tadesse W.", priceStart: "1,200", image: "/images/netela1.jpg", href: "/marketplace?sub=Gabi" },
+    { label: "Cotton Threads", artisan: "Zenebech G.", priceStart: "300", image: "/images/netela2.jpg", href: "/marketplace?sub=Threads" },
+    { label: "Woven Patterns", artisan: "Sara T.", priceStart: "1,500", image: "/images/netela3.jpg", href: "/marketplace?sub=Patterns" },
+  ]
+};
+
+const POTTERY_CATEGORY: CategoryRow = {
+  title: "Clay & Ceramics",
+  description: "Earth-born vessels",
+  main: {
+    label: "Traditional Jebena",
+    artisan: "Dawit Amare",
+    priceStart: "450",
+    image: "/images/potM.jpg",
+    href: "/marketplace?category=Pottery"
   },
-  {
-    icon: Gem,
-    label: "Handmade Jewelry",
-    color: "bg-yellow-50 text-yellow-600 hover:bg-yellow-100",
-    ring: "ring-yellow-200",
-  },
-  {
-    icon: Scissors,
-    label: "Traditional Dress - Women",
-    color: "bg-rose-50 text-rose-600 hover:bg-rose-100",
-    ring: "ring-rose-200",
-  },
-  {
-    icon: User,
-    label: "Traditional Dress - Men",
-    color: "bg-sky-50 text-sky-600 hover:bg-sky-100",
-    ring: "ring-sky-200",
-  },
-  {
-    icon: ShoppingBag,
-    label: "Handmade Bags",
-    color: "bg-stone-50 text-stone-600 hover:bg-stone-100",
-    ring: "ring-stone-200",
-  },
-  {
-    icon: Coffee,
-    label: "Ethiopian Coffee Sets",
-    color: "bg-orange-50 text-orange-600 hover:bg-orange-100",
-    ring: "ring-orange-200",
-  },
-  {
-    icon: Package,
-    label: "Woven Baskets",
-    color: "bg-emerald-50 text-emerald-600 hover:bg-emerald-100",
-    ring: "ring-emerald-200",
-  },
-];
+  matrix: [
+    { label: "Clay Plates", artisan: "Hanna B.", priceStart: "200", image: "/images/pot1.jpg", href: "/marketplace?sub=Plates" },
+    { label: "Incense Burners", artisan: "Kassa H.", priceStart: "150", image: "/images/pot2.jpg", href: "/marketplace?sub=Incense" },
+    { label: "Water Pots", artisan: "Aster M.", priceStart: "600", image: "/images/pot3.jpg", href: "/marketplace?sub=WaterPots" },
+    { label: "Decorative Vases", artisan: "Yonas S.", priceStart: "850", image: "/images/pot4.jpg", href: "/marketplace?sub=Vases" },
+  ]
+};
 
 export default function CategoriesStrip() {
   const router = useRouter();
 
-  return (
-    <section className="py-12 bg-gray-50 border-y border-gray-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-8 text-center">
-          Shop by Category
-        </h2>
+  const CategoryCard = ({ item, isSmall = false }: { item: CategoryItem; isSmall?: boolean }) => (
+    <div 
+      onClick={() => router.push(item.href)}
+      className="group relative w-full h-full overflow-hidden rounded-3xl cursor-pointer bg-gray-100"
+    >
+      <img 
+        src={item.image} 
+        alt={item.label} 
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+      />
+      {/* Darker gradient at bottom for text readability */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent transition-opacity group-hover:opacity-90" />
+      
+      <div className="absolute bottom-0 left-0 p-4 w-full text-white">
+        <h3 className={`${isSmall ? 'text-[12px]' : 'text-xl'} font-serif drop-shadow-md leading-tight`}>
+          {item.label}
+        </h3>
+        
+        <div className={`flex flex-col mt-1 ${isSmall ? 'space-y-0.5' : 'space-y-1'}`}>
+          <div className="flex items-center gap-1 opacity-90">
+            <User size={isSmall ? 10 : 14} />
+            <span className={`${isSmall ? 'text-[9px]' : 'text-xs'} font-light`}>
+              {item.artisan}
+            </span>
+          </div>
+          <p className={`${isSmall ? 'text-[10px]' : 'text-sm'} font-bold text-primary-400`}>
+            From ETB {item.priceStart}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 
-        {/* Scrollable row */}
-        <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide snap-x snap-mandatory">
-          {CATEGORIES.map(({ icon: Icon, label, color, ring }) => (
-            <button
-              key={label}
-              onClick={() =>
-                router.push(
-                  `/marketplace?category=${encodeURIComponent(label)}`,
-                )
-              }
-              className={`flex flex-col items-center gap-2 px-5 py-4 rounded-2xl ring-1 ${ring} ${color} transition-all duration-200 hover:scale-105 hover:shadow-md shrink-0 snap-start min-w-[100px] cursor-pointer`}>
-              <div className="h-10 w-10 rounded-xl flex items-center justify-center">
-                <Icon size={22} strokeWidth={1.8} />
+  return (
+    <section className="py-6 bg-white">
+      <div className="max-w-7xl mx-auto px-6">
+        
+        <div className="mb-10 text-center md:text-left">
+           <h2 className="text-3xl font-serif text-[#1A3C34] tracking-tight">Categories</h2>
+           <p className="text-sm text-gray-500 font-normal">Authentic pieces by local masters</p>
+        </div>
+
+        <div className="space-y-16">
+          {/* TEXTILES */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <span className="h-px flex-1 bg-gray-100"></span>
+              <span className="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold">{TEXTILE_CATEGORY.title}</span>
+              <span className="h-px flex-1 bg-gray-100"></span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 h-[380px]">
+              <CategoryCard item={TEXTILE_CATEGORY.main} />
+              <div className="grid grid-cols-2 grid-rows-2 gap-3">
+                {TEXTILE_CATEGORY.matrix.map((item, i) => (
+                  <CategoryCard key={i} item={item} isSmall />
+                ))}
               </div>
-              <span className="text-xs font-semibold whitespace-nowrap">
-                {label}
-              </span>
-            </button>
-          ))}
+            </div>
+          </div>
+
+          {/* POTTERY */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <span className="h-px flex-1 bg-gray-100"></span>
+              <span className="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold">{POTTERY_CATEGORY.title}</span>
+              <span className="h-px flex-1 bg-gray-100"></span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 h-[380px]">
+              <div className="grid grid-cols-2 grid-rows-2 gap-3 order-2 md:order-1">
+                {POTTERY_CATEGORY.matrix.map((item, i) => (
+                  <CategoryCard key={i} item={item} isSmall />
+                ))}
+              </div>
+              <div className="order-1 md:order-2">
+                <CategoryCard item={POTTERY_CATEGORY.main} />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

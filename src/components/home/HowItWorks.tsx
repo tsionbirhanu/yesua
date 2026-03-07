@@ -7,10 +7,10 @@ const STEPS = [
     title: "Browse & Buy",
     description:
       "Explore thousands of handcrafted and artisan products from verified Ethiopian sellers. Secure checkout with multiple payment options.",
-    color: "bg-blue-100 text-blue-600",
-    shadow: "shadow-blue-100",
+    color: "bg-primary-100 text-primary-600",
+    shadow: "shadow-primary-100",
     label: "For Buyers",
-    labelColor: "bg-blue-50 text-blue-600",
+    labelColor: "bg-primary-50 text-primary-600",
   },
   {
     icon: Store,
@@ -18,10 +18,10 @@ const STEPS = [
     title: "List & Sell",
     description:
       "Register as a seller, get verified by our admin team, and start listing your unique products to buyers across Ethiopia and beyond.",
-    color: "bg-emerald-100 text-emerald-600",
-    shadow: "shadow-emerald-100",
+    color: "bg-primary-100 text-primary-600",
+    shadow: "shadow-primary-100",
     label: "For Sellers",
-    labelColor: "bg-emerald-50 text-emerald-600",
+    labelColor: "bg-primary-50 text-primary-600",
   },
   {
     icon: Users,
@@ -29,10 +29,10 @@ const STEPS = [
     title: "Manage & Earn",
     description:
       "Join as an agent, manage multiple sellers, help them list products and handle orders — and earn commission on every successful sale.",
-    color: "bg-purple-100 text-purple-600",
-    shadow: "shadow-purple-100",
+    color: "primary-100 text-primary-600",
+    shadow: "shadow-primary-100",
     label: "For Agents",
-    labelColor: "bg-purple-50 text-purple-600",
+    labelColor: "bg-primary-50 text-primary-600",
   },
 ];
 
