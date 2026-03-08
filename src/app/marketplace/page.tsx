@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { Search, SlidersHorizontal, Sparkles } from "lucide-react";
 import Footer from "@/components/Footer";
+import Navbar from "@/components/home/Navbar";
 import ProductCard from "@/components/products/ProductCard";
 import { HomeProduct } from "@/types";
 
@@ -73,51 +72,9 @@ export default function MarketplacePage() {
 
   return (
     <div className="min-h-screen bg-[#faf7f4]">
-      <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-stone-100 shadow-sm">
-        <div className="max-w-7xl mx-auto px-6 py-3 flex items-center gap-4">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
-            <Image
-              src="/images/logo.svg"
-              alt="YESUA Logo"
-              width={160}
-              height={56}
-              className="h-14 w-auto object-contain"
-            />
-          </Link>
+      <Navbar />
 
-          <div className="relative flex-1 max-w-xl">
-            <Search
-              size={15}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400"
-            />
-            <input
-              value={search}
-              onChange={(e) => {
-                setLoading(true);
-                setError(null);
-                setSearch(e.target.value);
-              }}
-              placeholder="Search products, sellers, categories..."
-              className="w-full pl-9 h-9 bg-stone-50 border border-stone-200 text-sm rounded-full outline-none"
-            />
-          </div>
-
-          <div className="ml-auto flex items-center gap-3">
-            <Link
-              href="/login"
-              className="text-sm text-stone-600 hover:text-[#5f230c] font-medium">
-              Login
-            </Link>
-            <Link
-              href="/register"
-              className="text-sm text-white bg-[#5f230c] px-4 py-2 rounded-full hover:bg-[#7a2e0f]">
-              Register
-            </Link>
-          </div>
-        </div>
-      </nav>
-
-      <div className="bg-gradient-to-r from-[#5f230c] to-amber-800 text-white py-10 px-6">
+      <div className="bg-gradient-to-r from-[#5f230c] to-amber-800 text-white py-10 px-6 pt-28">
         <div className="max-w-7xl mx-auto">
           <p className="text-amber-300 text-xs uppercase tracking-widest font-semibold mb-2">
             Handcrafted with love
@@ -136,6 +93,23 @@ export default function MarketplacePage() {
         <div className="mb-6 rounded-2xl border border-stone-100 bg-white p-4 flex flex-wrap items-center gap-3">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-500">
             <SlidersHorizontal size={14} /> Filters
+          </div>
+
+          <div className="relative min-w-[220px] flex-1 max-w-xl">
+            <Search
+              size={15}
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400"
+            />
+            <input
+              value={search}
+              onChange={(e) => {
+                setLoading(true);
+                setError(null);
+                setSearch(e.target.value);
+              }}
+              placeholder="Search products, sellers, categories..."
+              className="w-full pl-9 h-10 bg-stone-50 border border-stone-200 text-sm rounded-xl outline-none"
+            />
           </div>
 
           <select

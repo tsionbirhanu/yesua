@@ -1,20 +1,65 @@
-const FALLBACK_PRODUCT_IMAGE =
-  "https://placehold.co/800x800/f5f0eb/94a3b8?text=Product+Image";
+const LOCAL_FALLBACK_IMAGE = "/images/img1.png";
+const FALLBACK_PRODUCT_IMAGE = LOCAL_FALLBACK_IMAGE;
+
+function toPublicStorageUrl(bucket: string, path: string): string | null {
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  if (!base) return null;
+
+  const normalizedBase = base.replace(/\/+$/, "");
+  const normalizedPath = path.replace(/^\/+/, "");
+  return `${normalizedBase}/storage/v1/object/public/${bucket}/${normalizedPath}`;
+}
 
 export function resolveProductImage(url?: string | null): string {
   const candidate = (url ?? "").trim();
 
-  if (!candidate) return FALLBACK_PRODUCT_IMAGE;
+  if (!candidate) return LOCAL_FALLBACK_IMAGE;
 
-  // Old seeded paths point to non-existing local files in /public/product-images.
+  if (/^https?:\/\//i.test(candidate)) {
+    return candidate;
+  }
+
+  if (candidate.startsWith("/images/") || candidate.startsWith("images/")) {
+    return candidate.startsWith("/") ? candidate : `/${candidate}`;
+  }
+
+  // Legacy values may be persisted as storage-relative paths.
   if (
     candidate.startsWith("/product-images/") ||
     candidate.startsWith("product-images/")
   ) {
-    return FALLBACK_PRODUCT_IMAGE;
+    const path = candidate.replace(/^\/?product-images\//, "");
+    return (
+      toPublicStorageUrl("product-images", path) ??
+      toPublicStorageUrl("profile-pictures", path) ??
+      LOCAL_FALLBACK_IMAGE
+    );
   }
 
-  return candidate;
+  if (
+    candidate.startsWith("/profile-pictures/") ||
+    candidate.startsWith("profile-pictures/")
+  ) {
+    const path = candidate.replace(/^\/?profile-pictures\//, "");
+    return toPublicStorageUrl("profile-pictures", path) ?? LOCAL_FALLBACK_IMAGE;
+  }
+
+  // Handles raw relative upload paths like "user-id/profile-123.jpg".
+  if (candidate.includes("/")) {
+    return (
+      toPublicStorageUrl("profile-pictures", candidate) ?? LOCAL_FALLBACK_IMAGE
+    );
+  }
+
+  return LOCAL_FALLBACK_IMAGE;
+}
+
+export function handleImageFallback(event: {
+  currentTarget: HTMLImageElement;
+}): void {
+  const img = event.currentTarget;
+  if (!img || img.src.endsWith(LOCAL_FALLBACK_IMAGE)) return;
+  img.src = LOCAL_FALLBACK_IMAGE;
 }
 
 export { FALLBACK_PRODUCT_IMAGE };

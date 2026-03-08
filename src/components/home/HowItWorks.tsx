@@ -38,21 +38,25 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section className="py-16 md:py-24 bg-gray-50">
+    <section className="py-16 md:py-24 bg-[#f7f3ee] relative overflow-hidden">
+      <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#d8b08a]/20 blur-3xl" />
+      <div className="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-[#5f230c]/10 blur-3xl" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-14 md:mb-16 relative z-10">
+          <p className="text-[11px] uppercase tracking-[0.28em] font-semibold text-[#7a4b30] mb-4">
+            Crafted Journey
+          </p>
+          <h2 className="text-3xl md:text-5xl font-black text-[#0f1b34] mb-4 tracking-tight">
             How YESUA Works
           </h2>
-          <p className="text-gray-500 text-base leading-relaxed">
+          <p className="text-[#4a6079] text-sm md:text-base leading-relaxed">
             Whether you&apos;re buying, selling, or managing — YESUA is built
             for everyone in the Ethiopian marketplace ecosystem.
           </p>
         </div>
 
-        {/* Steps */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 relative z-10">
           {STEPS.map(
             ({
               icon: Icon,
@@ -66,28 +70,30 @@ export default function HowItWorks() {
             }) => (
               <div
                 key={step}
-                className="bg-white rounded-2xl p-8 shadow-sm ring-1 ring-gray-100 hover:shadow-md transition-shadow">
+                className="group bg-white/95 backdrop-blur-sm rounded-3xl p-7 md:p-8 shadow-[0_8px_30px_rgba(14,31,53,0.08)] ring-1 ring-[#e7ddd3] hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(14,31,53,0.16)] transition-all duration-300">
                 <div className="flex items-start justify-between mb-6">
                   <div
-                    className={`h-14 w-14 rounded-2xl ${color} flex items-center justify-center shadow-md ${shadow}`}>
+                    className={`h-14 w-14 rounded-2xl ${color} flex items-center justify-center shadow-md ${shadow} group-hover:scale-105 transition-transform`}>
                     <Icon size={26} strokeWidth={1.8} />
                   </div>
-                  <span className="text-5xl font-extrabold text-gray-100 select-none">
+                  <span className="text-4xl md:text-5xl font-black text-[#e7e1db] select-none leading-none">
                     {step}
                   </span>
                 </div>
 
                 <span
-                  className={`text-xs font-semibold px-3 py-1 rounded-full ${labelColor}`}>
+                  className={`text-[11px] font-semibold px-3 py-1 rounded-full ${labelColor}`}>
                   {label}
                 </span>
 
-                <h3 className="text-xl font-bold text-gray-900 mt-4 mb-3">
+                <h3 className="text-xl font-bold text-[#0f1b34] mt-4 mb-2">
                   {title}
                 </h3>
-                <p className="text-gray-500 text-sm leading-relaxed">
+                <p className="text-[#536b85] text-sm leading-relaxed">
                   {description}
                 </p>
+
+                <div className="mt-5 h-[2px] w-12 bg-[#d7c1ac] group-hover:w-20 transition-all duration-300" />
               </div>
             ),
           )}

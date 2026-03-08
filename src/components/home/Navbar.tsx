@@ -76,9 +76,9 @@ export default function Navbar() {
           {/* ── Logo ── */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
             <img 
-              src="/images/logo.svg" 
+              src="/images/logo3.png" 
               alt="YESUA Logo" 
-              className="h-14 w-auto object-contain" 
+              className="h-20 w-auto object-contain" 
             />
           </Link>
 

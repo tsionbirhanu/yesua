@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 const slides = [
   {
-    image: "/images/hero.jpg",
+    image: "/images/hero2.jpg",
     eyebrow: "Empowering Local Artisans",
     heading: (
       <>
@@ -37,7 +37,6 @@ const Hero = () => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      // fade out
       setVisible(false);
       setTimeout(() => {
         setCurrent((prev) => (prev + 1) % slides.length);
@@ -51,7 +50,7 @@ const Hero = () => {
 
   return (
     <section className="relative w-full min-h-[580px] flex items-end pb-16 overflow-hidden">
-      {/* Background images — crossfade */}
+
       {slides.map((s, i) => (
         <img
           key={s.image}
