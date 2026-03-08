@@ -87,7 +87,7 @@ const AboutPage = () => {
             </div>
 
             <div className="relative">
-              <div className="relative z-10 border-12 border-[#fde68a] rounded-sm aspect-square overflow-hidden shadow-2xl">
+              <div className="relative z-10  rounded-sm aspect-square overflow-hidden shadow-2xl">
                 <img 
                   src="/images/about1.png" 
                   alt="Artisan Crafting" 

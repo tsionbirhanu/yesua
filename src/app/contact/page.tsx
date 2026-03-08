@@ -3,278 +3,193 @@
 import React, { useState } from 'react';
 import Navbar from '@/components/home/Navbar';
 import Footer from '@/components/Footer';
-import { Mail, Phone, MapPin, Send, Loader2, ArrowRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Loader2, ArrowRight } from 'lucide-react';
+
+// Shadcn UI Imports
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Card } from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import Toast, { ToastType } from '@/components/ui/Toast';
 
 const ContactPage = () => {
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: ToastType } | null>(null);
-  const [focused, setFocused] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
+
+    // Simulate API call
     setTimeout(() => {
       setLoading(false);
-      setToast({ message: "Message sent! We'll get back to you soon.", type: 'success' });
-      (e.target as HTMLFormElement).reset();
+      setToast({ 
+        message: "Message sent! We'll get back to you soon.", 
+        type: 'success' 
+      });
+      e.currentTarget.reset();
     }, 1500);
   };
 
-  const inputClass = (name: string) =>
-    `w-full bg-transparent border-b-2 py-4 px-0 outline-none text-black placeholder-black/30 font-light text-base transition-all duration-300 ${
-      focused === name ? 'border-black' : 'border-black/20'
-    }`;
-
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-slate-50/50">
       <Navbar />
 
-      {/* ── HERO BAND ── */}
-      <section className="bg-white pt-36 pb-20 px-6 relative overflow-hidden border-b border-black/8">
-        {/* decorative circles */}
-        <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full border border-black/5" />
-        <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full border border-black/5" />
-        <div className="absolute bottom-0 left-1/4 w-px h-32 bg-gradient-to-t from-black/10 to-transparent" />
+      {/* ── HERO SECTION ── */}
+      <section className="relative pt-32 pb-24 px-6 overflow-hidden">
+        {/* Soft Decorative Elements */}
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl -mr-64 -mt-64" />
+        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-secondary/40 rounded-full blur-3xl -ml-32 -mb-32" />
 
-        <div className="max-w-6xl mx-auto">
-          <p className="text-black/40 text-xs font-bold uppercase tracking-[0.4em] mb-6">
+        <div className="max-w-6xl mx-auto relative z-10">
+          <span className="inline-block px-4 py-1.5 mb-6 text-[10px] font-bold tracking-[0.3em] uppercase bg-primary/10 text-primary rounded-full">
             Contact Us
-          </p>
-          <h1 className="text-5xl md:text-7xl font-black text-black leading-[1.05] tracking-tight max-w-2xl">
-            Let&apos;s start a{' '}
-            <span className="relative inline-block">
-              conversation
-              <span className="absolute -bottom-2 left-0 w-full h-[3px] bg-black rounded-full" />
-            </span>
+          </span>
+          <h1 className="text-5xl md:text-7xl font-bold text-primary leading-tight tracking-tight max-w-2xl mb-6">
+            Let&apos;s start a conversation
           </h1>
-          <p className="mt-8 text-black/40 text-lg font-light max-w-xl leading-relaxed">
+          <p className="text-slate-500 text-lg md:text-xl font-medium max-w-xl leading-relaxed">
             Whether you want to sell your crafts, need support, or just want to say hello — we&apos;re always listening.
           </p>
         </div>
       </section>
 
-      {/* ── MAIN GRID ── */}
-      <section className="max-w-6xl mx-auto px-6 -mt-1">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 shadow-xl border border-black/8 rounded-b-3xl overflow-hidden">
+      {/* ── MAIN CONTENT ── */}
+      <section className="max-w-6xl mx-auto px-6 -mt-12 pb-24 relative z-20">
+        <Card className="border-none shadow-[0_32px_64px_-15px_rgba(0,0,0,0.05)] overflow-hidden rounded-[2.5rem] bg-white/80 backdrop-blur-xl">
+          <div className="grid grid-cols-1 lg:grid-cols-5">
+            
+            {/* LEFT — Contact Info */}
+            <div className="lg:col-span-2 bg-secondary/10 p-10 md:p-14 flex flex-col justify-between border-r border-slate-100">
+              <div className="space-y-12">
+                <div>
+                  <h2 className="text-2xl font-bold text-slate-900 mb-3">Contact Information</h2>
+                  <p className="text-slate-500 text-sm font-medium leading-relaxed">
+                    Reach out through any channel and our team will respond within 24 hours.
+                  </p>
+                </div>
 
-          {/* LEFT — contact info (white bg) */}
-          <div className="lg:col-span-2 bg-white border-r border-black/8 p-10 md:p-14 flex flex-col justify-between">
-            <div>
-              <h2 className="text-black text-2xl font-black mb-2">Contact Information</h2>
-              <p className="text-black/40 text-sm font-light mb-12 leading-relaxed">
-                Reach out through any channel and our team will respond within 24 hours.
-              </p>
+                <div className="space-y-8">
+                  {[
+                    { icon: Mail, label: 'Email', value: 'hello@yesua.et', sub: '24/7 online support' },
+                    { icon: Phone, label: 'Phone', value: '+251 911 00 00 00', sub: 'Mon–Sat, 9am–6pm EAT' },
+                    { icon: MapPin, label: 'Location', value: 'Addis Ababa, Ethiopia', sub: 'Bole Sub-city' },
+                  ].map((item) => (
+                    <div key={item.label} className="flex gap-5 group">
+                      <div className="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                        <item.icon size={20} className="text-primary group-hover:text-white transition-colors" />
+                      </div>
+                      <div>
+                        <p className="text-[10px] uppercase tracking-widest font-bold text-slate-400 mb-1">{item.label}</p>
+                        <p className="text-slate-900 font-bold text-sm">{item.value}</p>
+                        <p className="text-slate-400 text-xs mt-0.5">{item.sub}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
 
-              <div className="space-y-10">
-                {[
-                  {
-                    icon: Mail,
-                    label: 'Email',
-                    value: 'hello@yesua.et',
-                    sub: 'We reply within 24 hours',
-                  },
-                  {
-                    icon: Phone,
-                    label: 'Phone',
-                    value: '+251 911 00 00 00',
-                    sub: 'Mon–Sat, 9am–6pm EAT',
-                  },
-                  {
-                    icon: MapPin,
-                    label: 'Location',
-                    value: 'Addis Ababa, Ethiopia',
-                    sub: 'Bole Sub-city, Woreda 03',
-                  },
-                ].map((item) => (
-                  <div key={item.label} className="flex gap-5 group">
-                    <div className="w-10 h-10 rounded-xl bg-black/5 flex items-center justify-center shrink-0 group-hover:bg-black/10 transition-colors">
-                      <item.icon size={18} className="text-black" />
-                    </div>
-                    <div>
-                      <p className="text-black/40 text-[10px] uppercase tracking-widest font-bold mb-1">
-                        {item.label}
-                      </p>
-                      <p className="text-black font-bold text-sm">{item.value}</p>
-                      <p className="text-black/30 text-xs mt-0.5">{item.sub}</p>
-                    </div>
+              <div className="mt-16">
+                <p className="text-slate-400 text-[10px] uppercase tracking-widest font-bold mb-4">Follow Us</p>
+                <div className="flex gap-3">
+                  {['FB', 'TG', 'IG'].map((social) => (
+                    <Button key={social} variant="ghost" size="icon" className="w-11 h-11 rounded-xl bg-white/50 hover:bg-primary hover:text-white transition-all">
+                      <span className="text-[10px] font-bold">{social}</span>
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT — Form */}
+            <div className="lg:col-span-3 p-10 md:p-14 bg-white">
+              <h2 className="text-2xl font-bold text-slate-900 mb-10">Send a Message</h2>
+              
+              <form onSubmit={handleSubmit} className="space-y-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div className="space-y-2">
+                    <label className="text-[11px] font-bold uppercase tracking-widest text-slate-400 ml-1">Your Name</label>
+                    <Input required name="name" placeholder="Tigist Alemu" className="bg-slate-50 border-none h-14 rounded-xl focus-visible:ring-primary/20" />
                   </div>
-                ))}
-              </div>
-            </div>
+                  <div className="space-y-2">
+                    <label className="text-[11px] font-bold uppercase tracking-widest text-slate-400 ml-1">Email Address</label>
+                    <Input required name="email" type="email" placeholder="tigist@example.com" className="bg-slate-50 border-none h-14 rounded-xl focus-visible:ring-primary/20" />
+                  </div>
+                </div>
 
-            {/* Social row */}
-            <div className="mt-16">
-              <p className="text-black/30 text-[10px] uppercase tracking-widest font-bold mb-4">
-                Follow Us
-              </p>
-              <div className="flex gap-3">
-                {[
-                  { label: 'FB', href: 'https://facebook.com' },
-                  { label: 'TG', href: 'https://t.me' },
-                  { label: 'IG', href: 'https://instagram.com' },
-                ].map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-xl bg-black/5 flex items-center justify-center hover:bg-black/10 transition-colors"
-                  >
-                    <span className="text-black/60 text-[10px] font-black">{s.label}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
+                <div className="space-y-2">
+                  <label className="text-[11px] font-bold uppercase tracking-widest text-slate-400 ml-1">Subject</label>
+                  <Input required name="subject" placeholder="How can we help?" className="bg-slate-50 border-none h-14 rounded-xl focus-visible:ring-primary/20" />
+                </div>
 
-          {/* RIGHT — form (white bg) */}
-          <div className="lg:col-span-3 bg-white p-10 md:p-14">
-            <h2 className="text-black text-2xl font-black mb-2">Send a Message</h2>
-            <p className="text-black/30 text-sm font-light mb-12">
-              Fill out the form and we&apos;ll be in touch shortly.
-            </p>
+                <div className="space-y-2">
+                  <label className="text-[11px] font-bold uppercase tracking-widest text-slate-400 ml-1">I am a...</label>
+                  <Select required name="role">
+                    <SelectTrigger className="bg-slate-50 border-none h-14 rounded-xl focus:ring-primary/20">
+                      <SelectValue placeholder="Select your role" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="buyer">Buyer / Customer</SelectItem>
+                      <SelectItem value="seller">Seller / Artisan</SelectItem>
+                      <SelectItem value="other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
 
-            <form onSubmit={handleSubmit} className="space-y-10">
-              {/* Name + Email row */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                <div>
-                  <label className="text-black/40 text-[10px] uppercase tracking-widest font-bold block mb-1">
-                    Your Name
-                  </label>
-                  <input
+                <div className="space-y-2">
+                  <label className="text-[11px] font-bold uppercase tracking-widest text-slate-400 ml-1">Message</label>
+                  <Textarea 
                     required
-                    type="text"
-                    placeholder="Tigist Alemu"
-                    className={inputClass('name')}
-                    onFocus={() => setFocused('name')}
-                    onBlur={() => setFocused(null)}
+                    name="message"
+                    placeholder="Tell us about your inquiry..." 
+                    className="bg-slate-50 border-none min-h-[150px] rounded-xl focus-visible:ring-primary/20 resize-none p-4" 
                   />
                 </div>
-                <div>
-                  <label className="text-black/40 text-[10px] uppercase tracking-widest font-bold block mb-1">
-                    Email Address
-                  </label>
-                  <input
-                    required
-                    type="email"
-                    placeholder="tigist@example.com"
-                    className={inputClass('email')}
-                    onFocus={() => setFocused('email')}
-                    onBlur={() => setFocused(null)}
-                  />
-                </div>
-              </div>
 
-              {/* Subject */}
-              <div>
-                <label className="text-black/40 text-[10px] uppercase tracking-widest font-bold block mb-1">
-                  Subject
-                </label>
-                <input
-                  required
-                  type="text"
-                  placeholder="How can we help you?"
-                  className={inputClass('subject')}
-                  onFocus={() => setFocused('subject')}
-                  onBlur={() => setFocused(null)}
-                />
-              </div>
-
-              {/* Role */}
-              <div>
-                <label className="text-black/40 text-[10px] uppercase tracking-widest font-bold block mb-1">
-                  I am a...
-                </label>
-                <select
-                  className={`${inputClass('role')} cursor-pointer`}
-                  onFocus={() => setFocused('role')}
-                  onBlur={() => setFocused(null)}
-                  style={{ background: 'transparent' }}
+                <Button 
+                  type="submit" 
+                  disabled={loading}
+                  className="w-full md:w-auto px-10 h-14 rounded-2xl bg-primary hover:bg-primary/90 text-white font-bold shadow-xl shadow-primary/20 transition-all hover:-translate-y-1"
                 >
-                  <option value="" style={{ background: '#ffffff' }}>Select your role</option>
-                  <option value="buyer" style={{ background: '#ffffff' }}>Buyer / Customer</option>
-                  <option value="seller" style={{ background: '#ffffff' }}>Seller / Artisan</option>
-                  <option value="agent" style={{ background: '#ffffff' }}>Agent</option>
-                  <option value="other" style={{ background: '#ffffff' }}>Other</option>
-                </select>
-              </div>
-
-              {/* Message */}
-              <div>
-                <label className="text-black/40 text-[10px] uppercase tracking-widest font-bold block mb-1">
-                  Message
-                </label>
-                <textarea
-                  required
-                  rows={4}
-                  placeholder="Tell us about your inquiry, question, or feedback..."
-                  className={`${inputClass('message')} resize-none`}
-                  onFocus={() => setFocused('message')}
-                  onBlur={() => setFocused(null)}
-                />
-              </div>
-
-              {/* Submit */}
-              <button
-                disabled={loading}
-                type="submit"
-                className="group flex items-center gap-3 bg-black text-white px-8 py-4 rounded-2xl font-black text-sm hover:bg-black/80 transition-all duration-300 disabled:opacity-60 shadow-lg"
-              >
-                {loading ? (
-                  <>
-                    <Loader2 className="animate-spin" size={18} />
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <Send size={16} />
-                    Send Message
-                    <ArrowRight
-                      size={16}
-                      className="ml-1 -translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all"
-                    />
-                  </>
-                )}
-              </button>
-            </form>
+                  {loading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      Send Message
+                      <ArrowRight size={18} className="ml-2" />
+                    </>
+                  )}
+                </Button>
+              </form>
+            </div>
           </div>
-        </div>
+        </Card>
       </section>
 
-      {/* ── BOTTOM STRIP ── */}
-      <section className="bg-white border-t border-black/8 py-16 px-6 mt-20">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            {[
-              {
-                number: '24h',
-                label: 'Response Time',
-                desc: 'We reply to every message within one business day.',
-              },
-              {
-                number: '500+',
-                label: 'Artisans Supported',
-                desc: 'Ethiopian women growing their businesses with YESUA.',
-              },
-              {
-                number: '100%',
-                label: 'Handmade',
-                desc: 'Every product on our platform is crafted by hand.',
-              },
-            ].map((item, i) => (
-              <div
-                key={item.number}
-                className={`p-8 ${i < 2 ? 'md:border-r border-black/8' : ''}`}
-              >
-                <p className="text-5xl font-black text-black mb-2">{item.number}</p>
-                <p className="text-[10px] font-black uppercase tracking-widest text-black/40 mb-3">
-                  {item.label}
-                </p>
-                <p className="text-black/40 text-sm font-light leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
+      {/* ── STATS STRIP ── */}
+      <section className="max-w-6xl mx-auto px-6 pb-24">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-primary">
+          {[
+            { number: '24h', label: 'Response', desc: 'Average reply time.' },
+            { number: '500+', label: 'Artisans', desc: 'Local women supported.' },
+            { number: '100%', label: 'Handmade', desc: 'Authentic Ethiopian craft.' },
+          ].map((item) => (
+            <div key={item.label} className="p-10 rounded-[2.5rem] bg-white border border-slate-100 text-center md:text-left shadow-sm hover:shadow-md transition-shadow">
+              <p className="text-4xl font-bold text-slate-900 mb-2">{item.number}</p>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">{item.label}</p>
+              <p className="text-slate-500 text-sm leading-relaxed font-medium">{item.desc}</p>
+            </div>
+          ))}
         </div>
       </section>
 
