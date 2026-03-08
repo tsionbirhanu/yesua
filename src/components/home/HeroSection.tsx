@@ -49,7 +49,7 @@ export default function HeroSection() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img 
-          src="/images/hero.jpg" 
+          src="/images/hero2.jpg" 
           alt="Hero Background" 
           className="w-full h-full object-cover"
         />

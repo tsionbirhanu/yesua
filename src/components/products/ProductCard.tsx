@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Eye, Star, StarHalf } from "lucide-react";
 import type { HomeProduct } from "@/types";
-import { resolveProductImage } from "@/lib/utils/images";
+import { handleImageFallback, resolveProductImage } from "@/lib/utils/images";
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -41,11 +41,12 @@ export default function ProductCard({ product }: { product: HomeProduct }) {
           <img
             src={imageUrl}
             alt={product.name}
+            onError={handleImageFallback}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
           {product.is_featured && (
             <span className="absolute top-2 left-2 bg-amber-400 text-[#5f230c] text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
-             Featured
+              Featured
             </span>
           )}
           {product.quantity === 0 && (

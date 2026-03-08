@@ -1,6 +1,5 @@
 import Navbar from "@/components/home/Navbar";
 import HeroSection from "@/components/home/HeroSection";
-import FeaturedProducts from "@/components/home/FeaturedProducts";
 import CategoriesStrip from "@/components/home/CategoriesStrip";
 import LatestProducts from "@/components/home/LatestProducts";
 import HowItWorks from "@/components/home/HowItWorks";
@@ -15,7 +14,6 @@ export default function HomePage() {
       {/* Push content below fixed navbar */}
       <div className="pt-16">
         <HeroSection />
-        <FeaturedProducts />
         <CategoriesStrip />
         <LatestProducts />
         <HowItWorks />

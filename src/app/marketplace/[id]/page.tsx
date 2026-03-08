@@ -27,6 +27,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import Footer from "@/components/Footer";
+import Navbar from "@/components/home/Navbar";
 import type { HomeProduct } from "@/types";
 import { resolveProductImage } from "@/lib/utils/images";
 import { getClientToken } from "@/lib/utils/client-auth";
@@ -233,42 +234,9 @@ export default function ProductDetailPage() {
 
   return (
     <div className="min-h-screen bg-[#faf7f4]">
-      {/* ── Top Nav ── */}
-      <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-stone-100 shadow-sm">
-        <div className="max-w-7xl mx-auto px-6 py-3 flex items-center gap-4">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
-            <img
-              src="/images/logo.svg"
-              alt="YESUA Logo"
-              className="h-14 w-auto object-contain"
-            />
-          </Link>
-          <div className="ml-auto flex items-center gap-3">
-            <Link
-              href="/marketplace"
-              className="text-sm text-stone-600 hover:text-[#5f230c] font-medium hidden sm:block">
-              Marketplace
-            </Link>
-            <Link href="/login">
-              <Button
-                variant="outline"
-                size="sm"
-                className="rounded-full text-xs border-stone-300 h-8">
-                Login
-              </Button>
-            </Link>
-            <Link href="/signup">
-              <Button
-                size="sm"
-                className="rounded-full bg-[#5f230c] text-white text-xs h-8 hover:bg-[#7a2e0f]">
-                Register
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
-      <div className="max-w-7xl mx-auto px-6 py-6">
+      <div className="max-w-7xl mx-auto px-6 py-6 pt-24">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 text-xs text-stone-400 mb-6">
           <Link href="/" className="hover:text-[#5f230c]">

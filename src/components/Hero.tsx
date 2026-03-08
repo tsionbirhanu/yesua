@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 const slides = [
   {
-    image: "/images/hero.jpg",
+    image: "/images/hero2.jpg",
     eyebrow: "Empowering Local Artisans",
     heading: (
       <>
